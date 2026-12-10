@@ -218,6 +218,10 @@ BRANCAS = re.compile(r"(?:[ \t]*\n)+")
 COMENTARIOS = {"comentario", "prefixo", "auxiliar"}
 # O float de uma ilustração, com ou sem a estrela, e o rótulo dele.
 FLOAT = r"(?:figure|table|listing)\*?"
+# O ambiente cujo \label acha a ilustração no .tex de um dos lados: o
+# float e a listagemcorrida do texto/latex/src_code.sty, a listagem que
+# atravessa páginas fora do float.
+COM_ROTULO = r"(?:figure|table|listing|listagemcorrida)\*?"
 ROTULO = re.compile(r"\\label\{([^{}\n]+)\}")
 
 
@@ -441,12 +445,13 @@ def script(nome):
 
 
 def rotulo_do_float(leitura, k):
-    """O \\label do float em que está a posição k (o figure, o table ou o
-    listing mais de dentro, com o \\begin no código ou no código apagado),
-    ou None, se ele não tem um rótulo só. Conta o \\label cuja barra o TeX
-    lê como comando, no código ou no código apagado, e não a segunda barra
-    de um \\\\ seguido de "label"."""
-    floats = [a for a in leitura.ambientes(FLOAT) if a.inicio < k < a.fim]
+    """O \\label do float ou da listagemcorrida em que está a posição k
+    (o figure, o table, o listing ou a listagemcorrida mais de dentro,
+    com o \\begin no código ou no código apagado), ou None, se ele não
+    tem um rótulo só. Conta o \\label cuja barra o TeX lê como comando,
+    no código ou no código apagado, e não a segunda barra de um \\\\
+    seguido de "label"."""
+    floats = [a for a in leitura.ambientes(COM_ROTULO) if a.inicio < k < a.fim]
     if not floats:
         return None
     a = max(floats, key=lambda a: a.inicio)
@@ -474,7 +479,7 @@ def float_na_fonte(diretorio, rotulo):
     procura o mesmo float no .tex de um dos lados."""
     achados = []
     for leitura in _leituras(diretorio):
-        for a in leitura.ambientes(FLOAT):
+        for a in leitura.ambientes(COM_ROTULO):
             if rotulo_do_float(leitura, a.inicio + 1) == rotulo:
                 achados.append(Leitura(leitura.tex[a.inicio:a.fim]))
     return achados[0] if len(achados) == 1 else None
