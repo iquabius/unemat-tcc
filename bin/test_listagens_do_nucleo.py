@@ -169,6 +169,21 @@ class Copiar(Base):
             "// interfaces-graficas/placar/nucleo/lit/src/main.ts\n"
             "class A {}\n")
 
+    def test_nao_sobrescreve_o_arquivo_que_nao_e_copia(self):
+        self.escrever("texto/codigo/nucleo/placar-lit.ts", "// à mão\n")
+        r = self.rodar()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("texto/codigo/nucleo/placar-lit.ts", r.stderr)
+        self.assertEqual(self.copia("placar-lit.ts"), "// à mão\n")
+
+    def test_arquivo_que_nao_e_utf8_fica_de_fora(self):
+        f = self.raiz / "texto/codigo/nucleo/binario.ts"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b"\xff\xfe\x00")
+        r = self.rodar()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(f.read_bytes(), b"\xff\xfe\x00")
+
     def test_apaga_a_copia_cuja_fonte_saiu(self):
         self.rodar()
         (self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
