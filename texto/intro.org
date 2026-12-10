@@ -208,7 +208,7 @@ de depurar.
   [[gls:posicao]] de cada [[gls:modelo-prog]] em cada [[gls:dc]].
   Fora da tabela, vem a [[gls:adequacao]]: o que cada [[gls:posicao]] facilita
   ou dificulta, por critérios declarados, na procura, na compreensão e na
-  modificação do código pronto [[cite:blackwell2003][p. 113]].
+  modificação [[cite:blackwell2003][p. 113]], todas lidas no código pronto.
   Na modificação, o critério é a tabulação que
   [[textcite:blackwell2003][p. 118]] chamam de provisória; na procura e na
   compreensão, é um critério deste trabalho, que vale só em três [[glspl:dc]].
