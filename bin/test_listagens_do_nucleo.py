@@ -4,7 +4,8 @@
 """Testes do bin/listagens-do-nucleo.py, que copia o módulo principal de
 cada implementação do núcleo e o domínio do Placar ao Vivo, da Reserva
 de Passagem e da Planilha para
-texto/codigo/nucleo/, sem os import, com o caminho na primeira linha
+texto/codigo/nucleo/<interface>-<tecnologia>.ts(x) e
+<interface>-dominio.ts, sem os import, com o caminho na primeira linha
 do trecho.
 
     python3 -m unittest discover -s bin -p 'test_listagens_do_nucleo.py'
@@ -68,11 +69,16 @@ class Base(unittest.TestCase):
             [sys.executable, str(SCRIPT), "--raiz", str(self.raiz), *args],
             capture_output=True, text=True)
 
-    def copia(self, caminho):
-        return (self.raiz / "texto" / "codigo" / "nucleo" / caminho).read_text()
+    def copia(self, nome):
+        """O conteúdo da cópia, ou "" se ela não existe, para a asserção
+        dizer o esperado e o obtido."""
+        f = self.raiz / "texto" / "codigo" / "nucleo" / nome
+        return f.read_text() if f.is_file() else ""
 
-    def trecho(self, caminho):
-        texto = self.copia(caminho)
+    def trecho(self, nome):
+        texto = self.copia(nome)
+        if "// #region listagem\n" not in texto:
+            return ""
         return texto.split("// #region listagem\n", 1)[1].split(
             "// #endregion listagem\n", 1)[0]
 
@@ -82,7 +88,7 @@ class Copiar(Base):
         r = self.rodar()
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(
-            self.trecho("placar/react.tsx"),
+            self.trecho("placar-react.tsx"),
             "// placar/nucleo/react/src/main.tsx\n"
             "function Painel() {\n"
             "  const [pausado, setPausado] = useState(false);\n"
@@ -91,7 +97,7 @@ class Copiar(Base):
 
     def test_cabecalho_fora_do_trecho_diz_de_onde_veio(self):
         self.rodar()
-        cabecalho = self.copia("placar/react.tsx").split(
+        cabecalho = self.copia("placar-react.tsx").split(
             "// #region listagem", 1)[0]
         self.assertIn("interfaces-graficas/placar/nucleo/react/src/main.tsx",
                       cabecalho)
@@ -99,21 +105,20 @@ class Copiar(Base):
 
     def test_modulo_sem_import_fica_inteiro(self):
         self.rodar()
-        self.assertEqual(self.trecho("placar/lit.ts"),
+        self.assertEqual(self.trecho("placar-lit.ts"),
                          "// placar/nucleo/lit/src/main.ts\nclass A {}\n")
 
     def test_copia_o_dominio_da_interface(self):
         self.rodar()
-        self.assertEqual(self.trecho("placar/dominio.ts"),
+        self.assertEqual(self.trecho("placar-dominio.ts"),
                          "// placar/dominio.ts\n" + DOMINIO)
 
-    def test_deixa_de_fora_o_entorno_e_os_testes(self):
+    def test_nome_da_copia_e_o_do_rotulo_sem_o_entorno_e_os_testes(self):
         self.rodar()
         nucleo = self.raiz / "texto" / "codigo" / "nucleo"
         self.assertEqual(
-            sorted(str(f.relative_to(nucleo)) for f in nucleo.rglob("*")
-                   if f.is_file()),
-            ["placar/dominio.ts", "placar/lit.ts", "placar/react.tsx"])
+            sorted(str(f.relative_to(nucleo)) for f in nucleo.rglob("*")),
+            ["placar-dominio.ts", "placar-lit.ts", "placar-react.tsx"])
 
     def test_apaga_a_copia_cuja_fonte_saiu(self):
         self.rodar()
@@ -121,7 +126,7 @@ class Copiar(Base):
          ).unlink()
         self.rodar()
         self.assertFalse(
-            (self.raiz / "texto/codigo/nucleo/placar/lit.ts").exists())
+            (self.raiz / "texto/codigo/nucleo/placar-lit.ts").exists())
 
 
 class Conferir(Base):
@@ -135,19 +140,19 @@ class Conferir(Base):
         self.escrever("interfaces-graficas/placar/dominio.ts", "// outro\n")
         r = self.rodar("--conferir")
         self.assertEqual(r.returncode, 1)
-        self.assertIn("texto/codigo/nucleo/placar/dominio.ts", r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-dominio.ts", r.stderr)
         # Conferir não escreve.
-        self.assertIn("O domínio do placar", self.copia("placar/dominio.ts"))
+        self.assertIn("O domínio do placar", self.copia("placar-dominio.ts"))
 
     def test_copia_que_falta_ou_que_sobra_sai_com_um(self):
         self.rodar()
         self.escrever("interfaces-graficas/placar/nucleo/solid/src/main.tsx",
                       "x\n")
-        self.escrever("texto/codigo/nucleo/placar/velha.ts", "x\n")
+        self.escrever("texto/codigo/nucleo/placar-velha.ts", "x\n")
         r = self.rodar("--conferir")
         self.assertEqual(r.returncode, 1)
-        self.assertIn("texto/codigo/nucleo/placar/solid.tsx", r.stderr)
-        self.assertIn("texto/codigo/nucleo/placar/velha.ts", r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-solid.tsx", r.stderr)
+        self.assertIn("texto/codigo/nucleo/placar-velha.ts", r.stderr)
 
 
 if __name__ == "__main__":
