@@ -51,7 +51,9 @@ entre dois marcos, com a linha da fonte que passou ao \\fonte; os dois
 compilam nos dois motores, com o \\fonte lido da unemat-comp.cls. O
 CorDaPalavraPintada, sem o
 latexdiff, confere a cor da palavra pintada no nó de texto branco e no
-de texto preto.
+de texto preto. O TituloEmMaiusculas é o apêndice novo de 2026-12-09 e
+um título de capítulo mudado, que a unemat-comp.cls põe em maiúsculas
+no corpo e no sumário.
 
     python3 -m unittest discover -s bin -p 'test_*.py'
 """
@@ -778,6 +780,56 @@ class EnquoteNoTitulo(Latexdiff):
             marcador = (self.dir / "latexdiff.out").read_text("utf-8", "replace")
             for aspa in ("201C", "201D"):
                 self.assertIn(aspa, unicode_do_marcador(marcador))
+
+
+def capitulos(primeiro, *apendices):
+    """Um capítulo e os apêndices, na unemat-comp.cls, que põe o título
+    do capítulo e do apêndice em maiúsculas no corpo e no sumário."""
+    return ("\\documentclass[relatorio]{unemat-comp}\n\\begin{document}\n"
+            f"\\tableofcontents\n\\chapter{{{primeiro}}}\nTexto.\n\\apendices{{}}\n"
+            + "".join(f"\\chapter{{{t}}}\nTexto.\n" for t in apendices)
+            + "\\end{document}\n")
+
+
+class TituloEmMaiusculas(Latexdiff):
+    """O \\chapter{\\DIFadd{...}} do apêndice novo de 2026-12-09, depois do
+    \\apendices{}: o \\MakeUppercase da classe expandia o \\DIFadd e punha
+    em maiúsculas o nome da cor do fundo, e o LuaLaTeX parava em
+    "Undefined color `DIFADDFORTE'". O título do capítulo mudado tem as
+    duas marcas. Compila na texto/latex/, com a classe e o latexmkrc do
+    TCC, uma vez por motor."""
+    CASO = (capitulos("Primeiro capítulo", "Revisão"),
+            capitulos("Primeiro texto", "Revisão", "O código do domínio"))
+    pdfs = {}
+
+    def pdf(self, motor):
+        """O texto do PDF compilado no motor, com o sumário. A compilação
+        roda uma vez por motor, e a que falhou falha igual nos dois casos."""
+        if motor not in self.pdfs:
+            saida = self.dir / motor
+            saida.mkdir()
+            pdf = subprocess.run(
+                HOST + ["sh", "-c", 'cd "$1" && exec latexmk -"$2" -pvc- -view=none '
+                        '-outdir="$3" -auxdir="$3" -interaction=nonstopmode '
+                        '-halt-on-error "$4"', "sh", str(CLASSE.parent), motor,
+                        str(saida), str(self.dir / "latexdiff.tex")],
+                capture_output=True, text=True)
+            erros = [linha for linha in pdf.stdout.splitlines() if linha.startswith("!")]
+            texto = pdf.returncode == 0 and subprocess.run(
+                HOST + ["pdftotext", str(saida / "latexdiff.pdf"), "-"],
+                capture_output=True, text=True, check=True).stdout
+            self.pdfs[motor] = (pdf.returncode, erros or pdf.stdout[-2000:], texto)
+        codigo, erros, texto = self.pdfs[motor]
+        self.assertEqual(codigo, 0, erros)
+        return texto
+
+    def test_compila_com_o_sumario_nos_dois_motores(self):
+        self.pdf("pdflatex")
+        self.pdf("lualatex")
+
+    def test_o_titulo_do_apendice_novo_sai_em_maiusculas(self):
+        texto = self.pdf("lualatex")
+        self.assertEqual(texto.count("APÊNDICE B – O CÓDIGO DO DOMÍNIO"), 2, texto)
 
 
 def unicode_do_marcador(saida):
