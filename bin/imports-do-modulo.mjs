@@ -6,10 +6,12 @@
 // nível de cima de um módulo, para o bin/listagens-do-nucleo.py tirá-las
 // da cópia.
 //
-//     node bin/imports-do-modulo.mjs <typescript> <arquivo>...
+//     node bin/imports-do-modulo.mjs <typescript> < textos.json
 //
 // <typescript> é o caminho absoluto da pasta do pacote typescript, o de
-// interfaces-graficas/node_modules. Escreve no stdout um JSON com, para
+// interfaces-graficas/node_modules. Lê da entrada padrão um JSON com o
+// texto de cada arquivo, {"<arquivo>": "<texto>"}, o mesmo que quem
+// chama vai cortar, sem ler o disco. Escreve no stdout um JSON com, para
 // cada arquivo, a lista [primeira, última] das linhas de cada import,
 // contadas de 0. Sai com 2, com o arquivo e a linha no stderr, se o
 // parser acha erro de sintaxe ou se há outro texto, código ou
@@ -21,13 +23,13 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
-const [pacote, ...arquivos] = process.argv.slice(2);
+const [pacote] = process.argv.slice(2);
 const ts = createRequire(join(pacote, "package.json"))(pacote);
+const textos = JSON.parse(readFileSync(0, "utf8"));
 
 const resultado = {};
 const erros = [];
-for (const arquivo of arquivos) {
-  const texto = readFileSync(arquivo, "utf8");
+for (const [arquivo, texto] of Object.entries(textos)) {
   const tipo = arquivo.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
   const fonte = ts.createSourceFile(
     arquivo,

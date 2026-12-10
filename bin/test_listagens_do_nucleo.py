@@ -314,9 +314,9 @@ class Copiar(Base):
         self.assertIn("interfaces-graficas", r.stderr)
         self.assertIn("class A {}", self.copia("placar-lit.ts"))
 
-    def test_r_solto_nao_desloca_o_corte_do_import(self):
-        # O bin/imports-do-modulo.mjs conta as linhas só pelo "\n"; a
-        # leitura que trocasse o "\r" solto por "\n" deslocaria o corte.
+    def test_r_solto_fica_na_linha_da_copia(self):
+        # A leitura que trocasse o "\r" solto por "\n" partiria a linha
+        # "// a\rb" em duas na cópia.
         f = self.raiz / "interfaces-graficas/placar/nucleo/lit/src/main.ts"
         f.write_bytes(b'// a\rb\nimport "x";\n\nclass A {}\n')
         r = self.rodar()

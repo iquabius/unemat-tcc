@@ -80,22 +80,24 @@ class ErroNaFonte(Exception):
     pass
 
 
-def linhas_dos_imports(raiz, fontes):
+def linhas_dos_imports(raiz, textos):
     """{fonte: [[primeira, última]]}, as linhas, contadas de 0 só pelo
-    "\\n", de cada ImportDeclaration do nível de cima, pelo
-    bin/imports-do-modulo.mjs. A fonte em que o parser acha erro de
-    sintaxe, ou com outro texto (código ou comentário) na linha de um
-    import, levanta ErroNaFonte
-    com o caminho e a linha do erro de sintaxe ou do começo do import; a
-    falta da pasta do typescript ou do node no PATH também, com o nome
-    do que falta."""
+    "\\n", de cada ImportDeclaration do nível de cima de cada texto de
+    textos ({fonte: texto}), pelo bin/imports-do-modulo.mjs, que recebe
+    os textos pela entrada padrão e não relê o disco. A fonte em que o
+    parser acha erro de sintaxe, ou com outro texto (código ou
+    comentário) na linha de um import, levanta ErroNaFonte com o caminho
+    e a linha do erro de sintaxe ou do começo do import; a falta da
+    pasta do typescript ou do node no PATH também, com o nome do que
+    falta."""
     if not TYPESCRIPT.is_dir():
         raise ErroNaFonte(f"falta {TYPESCRIPT}: rode npm ci em "
                           "interfaces-graficas/")
-    caminhos = [f.relative_to(raiz).as_posix() for f in fontes]
+    caminhos = {f: f.relative_to(raiz).as_posix() for f in textos}
+    entrada = json.dumps({caminhos[f]: t for f, t in textos.items()})
     try:
         feito = subprocess.run(
-            ["node", str(IMPORTS), str(TYPESCRIPT), *caminhos],
+            ["node", str(IMPORTS), str(TYPESCRIPT)], input=entrada,
             cwd=raiz, capture_output=True, text=True)
     except FileNotFoundError:
         raise ErroNaFonte("falta o node no PATH, que roda o "
@@ -103,7 +105,7 @@ def linhas_dos_imports(raiz, fontes):
     if feito.returncode != 0:
         raise ErroNaFonte(feito.stderr.rstrip())
     linhas = json.loads(feito.stdout)
-    return {f: linhas[c] for f, c in zip(fontes, caminhos)}
+    return {f: linhas[c] for f, c in caminhos.items()}
 
 
 def sem_imports(codigo, intervalos):
@@ -125,10 +127,9 @@ def sem_imports(codigo, intervalos):
 
 def ler(fonte, raiz):
     """O texto da fonte como está em disco, sem trocar o "\\r" solto por
-    "\\n", que deslocaria o corte das linhas que o
-    bin/imports-do-modulo.mjs contou, nem o "\\r\\n", que mudaria o fim
-    de linha da cópia. A fonte que não é UTF-8 levanta ErroNaFonte com o
-    caminho."""
+    "\\n", que partiria a linha na cópia, nem o "\\r\\n", que mudaria
+    o fim de linha da cópia. A fonte que não é UTF-8 levanta ErroNaFonte
+    com o caminho."""
     try:
         return fonte.read_bytes().decode("utf-8")
     except UnicodeDecodeError as e:
@@ -192,7 +193,7 @@ def copias(raiz):
     if repetidos:
         raise ErroNaFonte("\n".join(repetidos))
     textos = {f: ler(f, raiz) for f, _, _ in pares}
-    imports = linhas_dos_imports(raiz, [f for f, _, _ in pares])
+    imports = linhas_dos_imports(raiz, textos)
     resultado = {}
     for fonte, interface, alvo in pares:
         caminho = fonte.relative_to(raiz).as_posix()
