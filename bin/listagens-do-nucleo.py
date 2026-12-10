@@ -23,7 +23,9 @@ o texto não lista, entre as marcas #region listagem, que o :trecho do
 #+INCLUDE lê, com o caminho no repositório num comentário na primeira
 linha do trecho, e um cabeçalho fora dele que diz de onde a cópia veio
 e como se confere. O código da fonte já passa pelo Prettier de
-interfaces-graficas/, e a cópia não o muda.
+interfaces-graficas/, e a cópia só muda dele os import, as linhas
+em branco do começo e as logo depois deles e a quebra de linha que
+falte no fim, para a marca de fim ficar numa linha só dela.
 
 A cópia não se edita: muda-se a fonte, e o script a refaz e apaga a que
 perdeu a fonte. Só conta como cópia o arquivo que abre pelo cabeçalho
@@ -120,6 +122,9 @@ def copias(raiz):
             codigo = sem_imports(fonte.read_text())
         except ImportSemFim as e:
             raise ImportSemFim(f"{caminho}: {e}") from None
+        # A marca de fim fica numa linha só dela, que o :trecho exclui.
+        if codigo and not codigo.endswith("\n"):
+            codigo += "\n"
         resultado[alvo] = (CABECALHO.format(caminho=caminho,
                                             conformidade=conformidade)
                            + "// #region listagem\n"
