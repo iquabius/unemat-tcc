@@ -874,6 +874,257 @@
     hipóteses do tipo “e se” (p. 117-118).
     Comentar um trecho para provar outra versão é uma ação provisória no código.
 
+* Contador
+  :PROPERTIES:
+  :CUSTOM_ID: sec:contador
+  :END:
+
+  O Código [[ref:code:contador-web-component]] traz o Contador no Web Component.
+  @@latex:\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}@@
+
+  #+CAPTION: O Contador no Web Component.
+  #+NAME: code:contador-web-component
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/contador-web-component.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:contador-lit]] traz o Contador no Lit.
+
+  #+CAPTION: O Contador no Lit.
+  #+NAME: code:contador-lit
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/contador-lit.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:contador-react]] traz o Contador no React.
+
+  #+CAPTION: O Contador no React.
+  #+NAME: code:contador-react
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/contador-react.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:contador-solid]] traz o Contador no Solid.
+
+  #+CAPTION: O Contador no Solid.
+  #+NAME: code:contador-solid
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/contador-solid.tsx" src tsx :trecho "listagem"
+
+* Placar ao Vivo
+  :PROPERTIES:
+  :CUSTOM_ID: sec:placar
+  :END:
+
+** Por atribuição
+   :PROPERTIES:
+   :CUSTOM_ID: sec:placar-atribuicao
+   :END:
+
+  O Código [[ref:code:placar-ao-vivo-web-component]] traz o Placar ao Vivo no
+  Web Component.
+  @@latex:\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}@@
+
+  #+CAPTION: O Placar ao Vivo no Web Component.
+  #+NAME: code:placar-ao-vivo-web-component
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-web-component.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-lit]] traz o Placar ao Vivo no Lit.
+
+  #+CAPTION: O Placar ao Vivo no Lit.
+  #+NAME: code:placar-ao-vivo-lit
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-lit.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-react]] traz o Placar ao Vivo no React.
+
+  #+CAPTION: O Placar ao Vivo no React.
+  #+NAME: code:placar-ao-vivo-react
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-react.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-solid]] traz o Placar ao Vivo no Solid.
+
+  #+CAPTION: O Placar ao Vivo no Solid.
+  #+NAME: code:placar-ao-vivo-solid
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-solid.tsx" src tsx :trecho "listagem"
+
+** Por mensagem
+   :PROPERTIES:
+   :CUSTOM_ID: sec:placar-mensagem
+   :END:
+
+  O Código [[ref:code:placar-ao-vivo-react-reducer]] traz o Placar ao Vivo no
+  React com =useReducer=.
+
+  #+CAPTION: O Placar ao Vivo no React com \texttt{useReducer}.
+  #+NAME: code:placar-ao-vivo-react-reducer
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-react-reducer.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-solid-reducer]] traz o Placar ao Vivo no
+  Solid com mensagem.
+
+  #+CAPTION: O Placar ao Vivo no Solid com mensagem.
+  #+NAME: code:placar-ao-vivo-solid-reducer
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-solid-reducer.tsx" src tsx :trecho "listagem"
+
+** Por acumulação
+   :PROPERTIES:
+   :CUSTOM_ID: sec:placar-acumulacao
+   :END:
+
+  O Código [[ref:code:placar-ao-vivo-react-rxjs]] traz o Placar ao Vivo no React
+  com RxJS.
+
+  #+CAPTION: O Placar ao Vivo no React com RxJS.
+  #+NAME: code:placar-ao-vivo-react-rxjs
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-react-rxjs.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-solid-rxjs]] traz o Placar ao Vivo no Solid
+  com RxJS.
+
+  #+CAPTION: O Placar ao Vivo no Solid com RxJS.
+  #+NAME: code:placar-ao-vivo-solid-rxjs
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-solid-rxjs.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:placar-ao-vivo-react-rxjs-derivados]] traz o Placar ao
+  Vivo no React com os derivados no RxJS.
+
+  #+CAPTION: O Placar ao Vivo no React com os derivados no RxJS.
+  #+NAME: code:placar-ao-vivo-react-rxjs-derivados
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/placar-ao-vivo-react-rxjs-derivados.tsx" src tsx :trecho "listagem"
+
+* Reserva de Passagem
+  :PROPERTIES:
+  :CUSTOM_ID: sec:reserva
+  :END:
+
+** Por atribuição
+   :PROPERTIES:
+   :CUSTOM_ID: sec:reserva-atribuicao
+   :END:
+
+  O Código [[ref:code:reserva-de-passagem-web-component]] traz a Reserva de
+  Passagem no Web Component.
+  @@latex:\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}@@
+
+  #+CAPTION: A Reserva de Passagem no Web Component.
+  #+NAME: code:reserva-de-passagem-web-component
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-web-component.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-lit]] traz a Reserva de Passagem no
+  Lit.
+
+  #+CAPTION: A Reserva de Passagem no Lit.
+  #+NAME: code:reserva-de-passagem-lit
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-lit.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-react]] traz a Reserva de Passagem no
+  React.
+
+  #+CAPTION: A Reserva de Passagem no React.
+  #+NAME: code:reserva-de-passagem-react
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-react.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-solid]] traz a Reserva de Passagem no
+  Solid.
+
+  #+CAPTION: A Reserva de Passagem no Solid.
+  #+NAME: code:reserva-de-passagem-solid
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-solid.tsx" src tsx :trecho "listagem"
+
+** Por mensagem
+   :PROPERTIES:
+   :CUSTOM_ID: sec:reserva-mensagem
+   :END:
+
+  O Código [[ref:code:reserva-de-passagem-react-reducer]] traz a Reserva de
+  Passagem no React com =useReducer=.
+
+  #+CAPTION: A Reserva de Passagem no React com \texttt{useReducer}.
+  #+NAME: code:reserva-de-passagem-react-reducer
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-react-reducer.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-solid-reducer]] traz a Reserva de
+  Passagem no Solid com mensagem.
+
+  #+CAPTION: A Reserva de Passagem no Solid com mensagem.
+  #+NAME: code:reserva-de-passagem-solid-reducer
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-solid-reducer.tsx" src tsx :trecho "listagem"
+
+** Por acumulação
+   :PROPERTIES:
+   :CUSTOM_ID: sec:reserva-acumulacao
+   :END:
+
+  O Código [[ref:code:reserva-de-passagem-react-rxjs]] traz a Reserva de
+  Passagem no React com RxJS.
+
+  #+CAPTION: A Reserva de Passagem no React com RxJS.
+  #+NAME: code:reserva-de-passagem-react-rxjs
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-react-rxjs.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-solid-rxjs]] traz a Reserva de
+  Passagem no Solid com RxJS.
+
+  #+CAPTION: A Reserva de Passagem no Solid com RxJS.
+  #+NAME: code:reserva-de-passagem-solid-rxjs
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-solid-rxjs.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:reserva-de-passagem-react-rxjs-derivados]] traz a Reserva
+  de Passagem no React com os derivados no RxJS.
+
+  #+CAPTION: A Reserva de Passagem no React com os derivados no RxJS.
+  #+NAME: code:reserva-de-passagem-react-rxjs-derivados
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/reserva-de-passagem-react-rxjs-derivados.tsx" src tsx :trecho "listagem"
+
+* Planilha
+  :PROPERTIES:
+  :CUSTOM_ID: sec:planilha
+  :END:
+
+  O Código [[ref:code:planilha-web-component]] traz a Planilha no Web Component.
+  @@latex:\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}@@
+
+  #+CAPTION: A Planilha no Web Component.
+  #+NAME: code:planilha-web-component
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/planilha-web-component.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:planilha-lit]] traz a Planilha no Lit.
+
+  #+CAPTION: A Planilha no Lit.
+  #+NAME: code:planilha-lit
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/planilha-lit.ts" src typescript :trecho "listagem"
+
+  O Código [[ref:code:planilha-react]] traz a Planilha no React.
+
+  #+CAPTION: A Planilha no React.
+  #+NAME: code:planilha-react
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/planilha-react.tsx" src tsx :trecho "listagem"
+
+  O Código [[ref:code:planilha-solid]] traz a Planilha no Solid.
+
+  #+CAPTION: A Planilha no Solid.
+  #+NAME: code:planilha-solid
+  #+ATTR_LATEX: :float nil :fonte "elaborado pelo autor."
+  #+INCLUDE: "codigo/nucleo/planilha-solid.tsx" src tsx :trecho "listagem"
+
 * Footnotes
 
 [fn:versoes] No =.tool-versions=, o Node.js 24.21.0; no =package-lock.json=,

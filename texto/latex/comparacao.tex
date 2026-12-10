@@ -845,3 +845,3254 @@ ações provisórias, como registrar opções de projeto, esboçar ou testar
 hipóteses do tipo “e se” (p. 117-118).
 Comentar um trecho para provar outra versão é uma ação provisória no código.
 \end{description}
+\section{Contador}
+\label{sec:contador}
+O Código \ref{code:contador-web-component} traz o Contador no Web Component.
+\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:contador-web-component}O Contador no Web Component.}
+\def\listagemalvo{code:contador-web-component}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/contador/nucleo/web-component/src/main.ts
+const modelo = /* HTML */ `
+  <main class="contador">
+    <output></output>
+    <button aria-label="Incrementar">+</button>
+  </main>
+`;
+
+class ContadorElemento extends HTMLElement {
+  private contador = 0;
+  private caixaDoValor!: HTMLOutputElement;
+
+  connectedCallback() {
+    this.contador = Number(this.getAttribute("valor-inicial") ?? 0);
+    this.innerHTML = modelo;
+    this.caixaDoValor = this.querySelector("output")!;
+
+    // Arrow function para que `this` continue sendo o elemento dentro do
+    // callback, sem precisar de `bind(this)`.
+    this.querySelector("button")!.addEventListener("click", () =>
+      this.tratarClique(),
+    );
+
+    this.renderizar();
+  }
+
+  private tratarClique() {
+    this.contador = this.contador + 1;
+    this.renderizar();
+  }
+
+  private renderizar() {
+    this.caixaDoValor.textContent = String(this.contador);
+  }
+}
+
+customElements.define("contador-elemento", ContadorElemento);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:contador-lit} traz o Contador no Lit.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:contador-lit}O Contador no Lit.}
+\def\listagemalvo{code:contador-lit}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/contador/nucleo/lit/src/main.ts
+class ContadorElemento extends LitElement {
+  // Estado da tela: alterá-lo agenda o render() de novo.
+  @state() private contador = 0;
+
+  // Sem shadow DOM, como o Web Component, para o estilo.css valer.
+  protected override createRenderRoot() {
+    return this;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.contador = Number(this.getAttribute("valor-inicial") ?? 0);
+  }
+
+  // O tratador só altera o estado; o render() leva o valor à tela. O Lit
+  // chama o tratador com `this` no elemento, sem arrow function nem
+  // `bind(this)`.
+  private tratarClique() {
+    this.contador = this.contador + 1;
+  }
+
+  override render() {
+    return html`
+      <main class="contador">
+        <output>${this.contador}</output>
+        <button aria-label="Incrementar" @click=${this.tratarClique}>+</button>
+      </main>
+    `;
+  }
+}
+
+customElements.define("contador-elemento", ContadorElemento);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:contador-react} traz o Contador no React.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:contador-react}O Contador no React.}
+\def\listagemalvo{code:contador-react}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/contador/nucleo/react/src/main.tsx
+function Contador({ valorInicial }: { valorInicial: number }) {
+  const [contador, setContador] = useState(valorInicial);
+
+  return (
+    <main className="contador">
+      <output>{contador}</output>
+      <button
+        aria-label="Incrementar"
+        onClick={() => setContador(contador + 1)}>
+        +
+      </button>
+    </main>
+  );
+}
+
+createRoot(document.getElementById("raiz")!).render(
+  <Contador valorInicial={0} />,
+);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:contador-solid} traz o Contador no Solid.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:contador-solid}O Contador no Solid.}
+\def\listagemalvo{code:contador-solid}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/contador/nucleo/solid/src/main.tsx
+function Contador(props: { valorInicial: number }) {
+  const [contador, setContador] = createSignal(props.valorInicial);
+
+  return (
+    <main class="contador">
+      <output>{contador()}</output>
+      <button
+        aria-label="Incrementar"
+        onClick={() => setContador(contador() + 1)}>
+        +
+      </button>
+    </main>
+  );
+}
+
+render(() => <Contador valorInicial={0} />, document.getElementById("raiz")!);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\section{Placar ao Vivo}
+\label{sec:placar}
+\subsection{Por atribuição}
+\label{sec:placar-atribuicao}
+O Código \ref{code:placar-ao-vivo-web-component} traz o Placar ao Vivo no
+Web Component.
+\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-web-component}O Placar ao Vivo no Web Component.}
+\def\listagemalvo{code:placar-ao-vivo-web-component}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/placar-ao-vivo/nucleo/web-component/src/main.ts
+const modelo = /* HTML */ `
+  <section class="painel">
+    <p class="situacao" role="status"></p>
+    <p class="atualizacao"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Jogo</th>
+          <th>Placar</th>
+          <th>Tempo</th>
+          <th>Gols novos</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button type="button" class="pausa">${ROTULOS.pausar}</button>
+  </section>
+`;
+
+interface Celulas {
+  linha: HTMLTableRowElement;
+  placar: HTMLTableCellElement;
+  tempo: HTMLTableCellElement;
+  golsNovos: HTMLTableCellElement;
+}
+
+class PainelDePlacares extends HTMLElement {
+  private situacao!: HTMLParagraphElement;
+  private atualizacao!: HTMLParagraphElement;
+  private pausa!: HTMLButtonElement;
+  private celulas = new Map<string, Celulas>();
+
+  // Estado da coordenação: a conexão aberta (nenhuma em pausa), os dois
+  // últimos lotes, o atual e o anterior, que dão os gols novos da linha,
+  // a hora em que o último chegou e o relógio, que vive com o painel, e
+  // não com a conexão.
+  private conexao?: EventSource;
+  private lotes: { anterior?: Lote; atual?: Lote } = {};
+  private chegada?: number;
+  private pararRelogio?: () => void;
+
+  connectedCallback() {
+    this.innerHTML = modelo;
+    this.situacao = this.querySelector(".situacao")!;
+    this.atualizacao = this.querySelector(".atualizacao")!;
+    this.pausa = this.querySelector(".pausa")!;
+    const corpo = this.querySelector("tbody")!;
+    const celula = (texto: string) => {
+      const td = document.createElement("td");
+      td.textContent = texto;
+      return td;
+    };
+    for (const jogo of JOGOS) {
+      const celulas = {
+        linha: document.createElement("tr"),
+        placar: celula(formatarPlacar(undefined)),
+        tempo: celula(formatarTempo(undefined)),
+        golsNovos: celula(golsNovos(undefined, undefined)),
+      };
+      celulas.linha.append(
+        celula(jogo.codigo),
+        celulas.placar,
+        celulas.tempo,
+        celulas.golsNovos,
+      );
+      corpo.append(celulas.linha);
+      this.celulas.set(jogo.codigo, celulas);
+    }
+
+    this.pausa.addEventListener("click", () => this.alternarPausa());
+    this.situacao.textContent = MENSAGENS.aguardando;
+    this.conectar();
+    this.pararRelogio = iniciarRelogio(() => this.mostrarAtualizacao());
+  }
+
+  // Sem isto, o servidor continua enviando lotes, e o relógio continua
+  // batendo, para um painel fora da página.
+  disconnectedCallback() {
+    this.conexao?.close();
+    this.pararRelogio?.();
+  }
+
+  private conectar() {
+    this.conexao = new EventSource(URL_DOS_PLACARES);
+    this.conexao.addEventListener("message", (mensagem) =>
+      this.receber(lerLote(mensagem)),
+    );
+  }
+
+  private alternarPausa() {
+    if (this.conexao) {
+      this.conexao.close();
+      this.conexao = undefined;
+      this.pausa.textContent = ROTULOS.retomar;
+      this.situacao.textContent = MENSAGENS.pausado;
+    } else {
+      this.conectar();
+      this.pausa.textContent = ROTULOS.pausar;
+      this.situacao.textContent = this.lotes.atual ? "" : MENSAGENS.aguardando;
+    }
+  }
+
+  private receber(lote: Lote) {
+    this.lotes = { anterior: this.lotes.atual, atual: lote };
+    for (const jogo of JOGOS) {
+      const celulas = this.celulas.get(jogo.codigo)!;
+      const placar = lote[jogo.codigo];
+      celulas.placar.textContent = formatarPlacar(placar);
+      celulas.tempo.textContent = formatarTempo(placar);
+      celulas.golsNovos.textContent = golsNovos(
+        this.lotes.anterior?.[jogo.codigo],
+        placar,
+      );
+    }
+    this.chegada = Date.now();
+    this.situacao.textContent = "";
+    this.mostrarAtualizacao();
+  }
+
+  // Chamada a cada lote e a cada tique: o mesmo texto muda pelos dois.
+  private mostrarAtualizacao() {
+    this.atualizacao.textContent = formatarAtualizacao(
+      this.chegada,
+      Date.now(),
+    );
+  }
+}
+
+customElements.define("painel-de-placares", PainelDePlacares);
+
+hospedar((conteiner) => {
+  const painel = document.createElement("painel-de-placares");
+  conteiner.append(painel);
+  return () => painel.remove();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-lit} traz o Placar ao Vivo no Lit.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-lit}O Placar ao Vivo no Lit.}
+\def\listagemalvo{code:placar-ao-vivo-lit}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/placar-ao-vivo/nucleo/lit/src/main.ts
+class PainelDePlacares extends LitElement {
+  // Estado da tela: alterá-lo agenda o render() de novo. A pausa; os dois
+  // últimos lotes, que mudam juntos: o atual dá o placar, o anterior, os
+  // gols novos; e a hora em que o último chegou e a do último tique do
+  // relógio. É a estrutura do React (contrato.md): a tela mostra a pausa,
+  // e não a conexão.
+  @state() private pausado = false;
+  @state() private lotes: { anterior?: Lote; atual?: Lote } = {};
+  @state() private chegada?: number;
+  @state() private agora = Date.now();
+
+  // Estado da coordenação: a conexão aberta, nenhuma em pausa, e o
+  // relógio, que vive com o painel, e não com a conexão.
+  private conexao?: EventSource;
+  private pararRelogio?: () => void;
+
+  // Sem shadow DOM, como o Web Component, para o estilo.css valer.
+  protected override createRenderRoot() {
+    return this;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    if (!this.pausado) this.conectar();
+    this.pararRelogio = iniciarRelogio(() => (this.agora = Date.now()));
+  }
+
+  // Sem isto, o servidor continua enviando lotes, e o relógio continua
+  // batendo, para um painel fora da página.
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.conexao?.close();
+    this.pararRelogio?.();
+  }
+
+  private conectar() {
+    this.conexao = new EventSource(URL_DOS_PLACARES);
+    this.conexao.addEventListener("message", (mensagem) =>
+      this.receber(lerLote(mensagem)),
+    );
+  }
+
+  // O tratador abre e fecha a conexão, como no Web Component.
+  private alternarPausa() {
+    if (this.pausado) {
+      this.conectar();
+    } else {
+      this.conexao?.close();
+      this.conexao = undefined;
+    }
+    this.pausado = !this.pausado;
+  }
+
+  private receber(lote: Lote) {
+    this.lotes = { anterior: this.lotes.atual, atual: lote };
+    this.chegada = Date.now();
+  }
+
+  override render() {
+    const situacao = this.pausado
+      ? MENSAGENS.pausado
+      : this.lotes.atual
+        ? ""
+        : MENSAGENS.aguardando;
+
+    return html`
+      <section class="painel">
+        <p class="situacao" role="status">${situacao}</p>
+        <p class="atualizacao">
+          ${formatarAtualizacao(this.chegada, this.agora)}
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Jogo</th>
+              <th>Placar</th>
+              <th>Tempo</th>
+              <th>Gols novos</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${JOGOS.map((jogo) => {
+              const placar = this.lotes.atual?.[jogo.codigo];
+              return html`
+                <tr>
+                  <td>${jogo.codigo}</td>
+                  <td>${formatarPlacar(placar)}</td>
+                  <td>${formatarTempo(placar)}</td>
+                  <td>
+                    ${golsNovos(this.lotes.anterior?.[jogo.codigo], placar)}
+                  </td>
+                </tr>
+              `;
+            })}
+          </tbody>
+        </table>
+        <button type="button" class="pausa" @click=${this.alternarPausa}>
+          ${this.pausado ? ROTULOS.retomar : ROTULOS.pausar}
+        </button>
+      </section>
+    `;
+  }
+}
+
+customElements.define("painel-de-placares", PainelDePlacares);
+
+hospedar((conteiner) => {
+  const painel = document.createElement("painel-de-placares");
+  conteiner.append(painel);
+  return () => painel.remove();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-react} traz o Placar ao Vivo no React.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-react}O Placar ao Vivo no React.}
+\def\listagemalvo{code:placar-ao-vivo-react}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/react/src/main.tsx
+function PainelDePlacares() {
+  const [pausado, setPausado] = useState(false);
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  const [lotes, setLotes] = useState<{ anterior?: Lote; atual?: Lote }>({});
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  const [chegada, setChegada] = useState<number>();
+  const [agora, setAgora] = useState(Date.now);
+
+  // A limpeza fecha a conexão ao pausar e ao sair da tela.
+  useEffect(() => {
+    if (pausado) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      const lote = lerLote(mensagem);
+      setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
+      setChegada(Date.now());
+    });
+    return () => conexao.close();
+  }, [pausado]);
+
+  // O relógio vive com o painel, e não com a conexão: sem dependências, a
+  // limpeza o para só ao sair da tela.
+  useEffect(() => iniciarRelogio(() => setAgora(Date.now())), []);
+
+  const situacao = pausado
+    ? MENSAGENS.pausado
+    : lotes.atual
+      ? ""
+      : MENSAGENS.aguardando;
+
+  return (
+    <section className="painel">
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+      <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {JOGOS.map((jogo) => {
+            const placar = lotes.atual?.[jogo.codigo];
+            return (
+              <tr key={jogo.codigo}>
+                <td>{jogo.codigo}</td>
+                <td>{formatarPlacar(placar)}</td>
+                <td>{formatarTempo(placar)}</td>
+                <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className="pausa"
+        onClick={() => setPausado(!pausado)}>
+        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<PainelDePlacares />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-solid} traz o Placar ao Vivo no Solid.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-solid}O Placar ao Vivo no Solid.}
+\def\listagemalvo{code:placar-ao-vivo-solid}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/solid/src/main.tsx
+function PainelDePlacares() {
+  const [pausado, setPausado] = createSignal(false);
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  const [lotes, setLotes] = createSignal<{ anterior?: Lote; atual?: Lote }>({});
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  const [chegada, setChegada] = createSignal<number>();
+  const [agora, setAgora] = createSignal(Date.now());
+
+  // O efeito roda de novo quando pausado se altera; a limpeza que ele
+  // devolve fecha a conexão antes disso e quando o painel sai da tela.
+  createEffect(pausado, (estaPausado) => {
+    if (estaPausado) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      const lote = lerLote(mensagem);
+      setLotes(({ atual }) => ({ anterior: atual, atual: lote }));
+      setChegada(Date.now());
+    });
+    return () => conexao.close();
+  });
+
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, a
+  // limpeza que a função do onSettled devolve o para só quando o painel
+  // sai da tela.
+  onSettled(() => iniciarRelogio(() => setAgora(Date.now())));
+
+  const situacao = () =>
+    pausado() ? MENSAGENS.pausado : lotes().atual ? "" : MENSAGENS.aguardando;
+
+  return (
+    <section class="painel">
+      <p class="situacao" role="status">
+        {situacao()}
+      </p>
+      <p class="atualizacao">{formatarAtualizacao(chegada(), agora())}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={JOGOS}>
+            {(jogo) => {
+              const placar = () => lotes().atual?.[jogo.codigo];
+              return (
+                <tr>
+                  <td>{jogo.codigo}</td>
+                  <td>{formatarPlacar(placar())}</td>
+                  <td>{formatarTempo(placar())}</td>
+                  <td>
+                    {golsNovos(lotes().anterior?.[jogo.codigo], placar())}
+                  </td>
+                </tr>
+              );
+            }}
+          </For>
+        </tbody>
+      </table>
+      <button
+        type="button"
+        class="pausa"
+        onClick={() => setPausado(!pausado())}>
+        {pausado() ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <PainelDePlacares />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\subsection{Por mensagem}
+\label{sec:placar-mensagem}
+O Código \ref{code:placar-ao-vivo-react-reducer} traz o Placar ao Vivo no
+React com \texttt{useReducer}.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-react-reducer}O Placar ao Vivo no React com \texttt{useReducer}.}
+\def\listagemalvo{code:placar-ao-vivo-react-reducer}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/react-reducer/src/main.tsx
+type Estado = {
+  pausado: boolean;
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  lotes: { anterior?: Lote; atual?: Lote };
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  chegada: number | undefined;
+  agora: number;
+};
+
+// A hora vem na ação, e não do reducer, que tem de ser puro.
+type Acao =
+  | { tipo: "pausa" }
+  | { tipo: "lote"; lote: Lote; chegada: number }
+  | { tipo: "tique"; agora: number };
+
+function iniciar(): Estado {
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "pausa":
+      return { ...estado, pausado: !estado.pausado };
+    case "lote":
+      return {
+        ...estado,
+        lotes: { anterior: estado.lotes.atual, atual: acao.lote },
+        chegada: acao.chegada,
+      };
+    case "tique":
+      return { ...estado, agora: acao.agora };
+  }
+}
+
+function PainelDePlacares() {
+  const [estado, despachar] = useReducer(reducer, undefined, iniciar);
+  const { pausado, lotes, chegada, agora } = estado;
+
+  // A limpeza fecha a conexão ao pausar e ao sair da tela.
+  useEffect(() => {
+    if (pausado) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      despachar({ tipo: "lote", lote: lerLote(mensagem), chegada: Date.now() });
+    });
+    return () => conexao.close();
+  }, [pausado]);
+
+  // O relógio vive com o painel, e não com a conexão: sem dependências, a
+  // limpeza o para só ao sair da tela.
+  useEffect(
+    () => iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
+    [],
+  );
+
+  const situacao = pausado
+    ? MENSAGENS.pausado
+    : lotes.atual
+      ? ""
+      : MENSAGENS.aguardando;
+
+  return (
+    <section className="painel">
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+      <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {JOGOS.map((jogo) => {
+            const placar = lotes.atual?.[jogo.codigo];
+            return (
+              <tr key={jogo.codigo}>
+                <td>{jogo.codigo}</td>
+                <td>{formatarPlacar(placar)}</td>
+                <td>{formatarTempo(placar)}</td>
+                <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className="pausa"
+        onClick={() => despachar({ tipo: "pausa" })}>
+        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<PainelDePlacares />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-solid-reducer} traz o Placar ao Vivo no
+Solid com mensagem.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-solid-reducer}O Placar ao Vivo no Solid com mensagem.}
+\def\listagemalvo{code:placar-ao-vivo-solid-reducer}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/solid-reducer/src/main.tsx
+type Estado = {
+  pausado: boolean;
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  lotes: { anterior?: Lote; atual?: Lote };
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  chegada: number | undefined;
+  agora: number;
+};
+
+// A hora vem na ação, e não do reducer, que tem de ser puro.
+type Acao =
+  | { tipo: "pausa" }
+  | { tipo: "lote"; lote: Lote; chegada: number }
+  | { tipo: "tique"; agora: number };
+
+function iniciar(): Estado {
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "pausa":
+      return { ...estado, pausado: !estado.pausado };
+    case "lote":
+      return {
+        ...estado,
+        lotes: { anterior: estado.lotes.atual, atual: acao.lote },
+        chegada: acao.chegada,
+      };
+    case "tique":
+      return { ...estado, agora: acao.agora };
+  }
+}
+
+function PainelDePlacares() {
+  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
+  // notifica só as chaves que mudaram; a chave que o objeto omitisse sairia
+  // do store.
+  const [estado, setEstado] = createStore(iniciar());
+  const despachar = (acao: Acao) =>
+    setEstado(() => reducer(snapshot(estado), acao));
+
+  // O efeito roda de novo quando a pausa se altera; a limpeza que ele
+  // devolve fecha a conexão antes disso e quando o painel sai da tela.
+  createEffect(
+    () => estado.pausado,
+    (estaPausado) => {
+      if (estaPausado) return;
+      const conexao = new EventSource(URL_DOS_PLACARES);
+      conexao.addEventListener("message", (mensagem) => {
+        despachar({
+          tipo: "lote",
+          lote: lerLote(mensagem),
+          chegada: Date.now(),
+        });
+      });
+      return () => conexao.close();
+    },
+  );
+
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, a
+  // limpeza que a função do onSettled devolve o para só quando o painel
+  // sai da tela.
+  onSettled(() =>
+    iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
+  );
+
+  const situacao = () =>
+    estado.pausado
+      ? MENSAGENS.pausado
+      : estado.lotes.atual
+        ? ""
+        : MENSAGENS.aguardando;
+
+  return (
+    <section class="painel">
+      <p class="situacao" role="status">
+        {situacao()}
+      </p>
+      <p class="atualizacao">
+        {formatarAtualizacao(estado.chegada, estado.agora)}
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={JOGOS}>
+            {(jogo) => {
+              const placar = () => estado.lotes.atual?.[jogo.codigo];
+              return (
+                <tr>
+                  <td>{jogo.codigo}</td>
+                  <td>{formatarPlacar(placar())}</td>
+                  <td>{formatarTempo(placar())}</td>
+                  <td>
+                    {golsNovos(estado.lotes.anterior?.[jogo.codigo], placar())}
+                  </td>
+                </tr>
+              );
+            }}
+          </For>
+        </tbody>
+      </table>
+      <button
+        type="button"
+        class="pausa"
+        onClick={() => despachar({ tipo: "pausa" })}>
+        {estado.pausado ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <PainelDePlacares />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\subsection{Por acumulação}
+\label{sec:placar-acumulacao}
+O Código \ref{code:placar-ao-vivo-react-rxjs} traz o Placar ao Vivo no React
+com RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-react-rxjs}O Placar ao Vivo no React com RxJS.}
+\def\listagemalvo{code:placar-ao-vivo-react-rxjs}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/react-rxjs/src/main.tsx
+type Estado = {
+  pausado: boolean;
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  lotes: { anterior?: Lote; atual?: Lote };
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  chegada: number | undefined;
+  agora: number;
+};
+
+// A hora vem na ação, e não do reducer, que tem de ser puro.
+type Acao =
+  | { tipo: "pausa" }
+  | { tipo: "lote"; lote: Lote; chegada: number }
+  | { tipo: "tique"; agora: number };
+
+function iniciar(): Estado {
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "pausa":
+      return { ...estado, pausado: !estado.pausado };
+    case "lote":
+      return {
+        ...estado,
+        lotes: { anterior: estado.lotes.atual, atual: acao.lote },
+        chegada: acao.chegada,
+      };
+    case "tique":
+      return { ...estado, agora: acao.agora };
+  }
+}
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+// scan só corre enquanto a tela está inscrita e recomeça do último estado
+// numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  const estado$ = new BehaviorSubject(inicial);
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, estado$.getValue())),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    inscrever: (aoMudar: () => void) => {
+      const inscricao = acumulado$.subscribe((estado) => {
+        estado$.next(estado);
+        aoMudar();
+      });
+      inscricao.add(registrarInscricao());
+      return () => inscricao.unsubscribe();
+    },
+    ler: () => estado$.getValue(),
+  };
+}
+
+function PainelDePlacares() {
+  const [loja] = useState(() => criarLoja(iniciar()));
+  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
+  const despachar = loja.despachar;
+  const { pausado, lotes, chegada, agora } = estado;
+
+  // A limpeza fecha a conexão ao pausar e ao sair da tela.
+  useEffect(() => {
+    if (pausado) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      despachar({ tipo: "lote", lote: lerLote(mensagem), chegada: Date.now() });
+    });
+    return () => conexao.close();
+  }, [pausado]);
+
+  // O relógio vive com o painel, e não com a conexão: sem dependências, a
+  // limpeza o para só ao sair da tela.
+  useEffect(
+    () => iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
+    [],
+  );
+
+  const situacao = pausado
+    ? MENSAGENS.pausado
+    : lotes.atual
+      ? ""
+      : MENSAGENS.aguardando;
+
+  return (
+    <section className="painel">
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+      <p className="atualizacao">{formatarAtualizacao(chegada, agora)}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {JOGOS.map((jogo) => {
+            const placar = lotes.atual?.[jogo.codigo];
+            return (
+              <tr key={jogo.codigo}>
+                <td>{jogo.codigo}</td>
+                <td>{formatarPlacar(placar)}</td>
+                <td>{formatarTempo(placar)}</td>
+                <td>{golsNovos(lotes.anterior?.[jogo.codigo], placar)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className="pausa"
+        onClick={() => despachar({ tipo: "pausa" })}>
+        {pausado ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<PainelDePlacares />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-solid-rxjs} traz o Placar ao Vivo no Solid
+com RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-solid-rxjs}O Placar ao Vivo no Solid com RxJS.}
+\def\listagemalvo{code:placar-ao-vivo-solid-rxjs}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/solid-rxjs/src/main.tsx
+type Estado = {
+  pausado: boolean;
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  lotes: { anterior?: Lote; atual?: Lote };
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  chegada: number | undefined;
+  agora: number;
+};
+
+// A hora vem na ação, e não do reducer, que tem de ser puro.
+type Acao =
+  | { tipo: "pausa" }
+  | { tipo: "lote"; lote: Lote; chegada: number }
+  | { tipo: "tique"; agora: number };
+
+function iniciar(): Estado {
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "pausa":
+      return { ...estado, pausado: !estado.pausado };
+    case "lote":
+      return {
+        ...estado,
+        lotes: { anterior: estado.lotes.atual, atual: acao.lote },
+        chegada: acao.chegada,
+      };
+    case "tique":
+      return { ...estado, agora: acao.agora };
+  }
+}
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o store derivado recebe pelo
+// from. O scan só corre enquanto a tela está inscrita e recomeça do último
+// estado numa inscrição nova; o from desinscreve ao sair da tela.
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  const estado$ = new BehaviorSubject(inicial);
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, estado$.getValue())),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    estado$: new Observable<Estado>((assinante) => {
+      const inscricao = acumulado$.subscribe((estado) => estado$.next(estado));
+      inscricao.add(estado$.subscribe(assinante));
+      inscricao.add(registrarInscricao());
+      return inscricao;
+    }),
+  };
+}
+
+function PainelDePlacares() {
+  const inicial = iniciar();
+  const loja = criarLoja(inicial);
+  // O store derivado recebe cada estado que o fluxo emite e notifica só as
+  // chaves que mudaram. O shallow troca os valores por referência, como o
+  // setter do Solid com reducer: sem ele, o store encaixaria os objetos
+  // aninhados que chegam do fluxo nos que já guarda.
+  const [estado] = createStore<Estado>(() => from(loja.estado$), inicial, {
+    shallow: true,
+  });
+  const despachar = loja.despachar;
+
+  // O efeito roda de novo quando a pausa se altera; a limpeza que ele
+  // devolve fecha a conexão antes disso e quando o painel sai da tela.
+  createEffect(
+    () => estado.pausado,
+    (estaPausado) => {
+      if (estaPausado) return;
+      const conexao = new EventSource(URL_DOS_PLACARES);
+      conexao.addEventListener("message", (mensagem) => {
+        despachar({
+          tipo: "lote",
+          lote: lerLote(mensagem),
+          chegada: Date.now(),
+        });
+      });
+      return () => conexao.close();
+    },
+  );
+
+  // O relógio vive com o painel, e não com a conexão: fora do efeito, a
+  // limpeza que a função do onSettled devolve o para só quando o painel
+  // sai da tela.
+  onSettled(() =>
+    iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
+  );
+
+  const situacao = () =>
+    estado.pausado
+      ? MENSAGENS.pausado
+      : estado.lotes.atual
+        ? ""
+        : MENSAGENS.aguardando;
+
+  return (
+    <section class="painel">
+      <p class="situacao" role="status">
+        {situacao()}
+      </p>
+      <p class="atualizacao">
+        {formatarAtualizacao(estado.chegada, estado.agora)}
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={JOGOS}>
+            {(jogo) => {
+              const placar = () => estado.lotes.atual?.[jogo.codigo];
+              return (
+                <tr>
+                  <td>{jogo.codigo}</td>
+                  <td>{formatarPlacar(placar())}</td>
+                  <td>{formatarTempo(placar())}</td>
+                  <td>
+                    {golsNovos(estado.lotes.anterior?.[jogo.codigo], placar())}
+                  </td>
+                </tr>
+              );
+            }}
+          </For>
+        </tbody>
+      </table>
+      <button
+        type="button"
+        class="pausa"
+        onClick={() => despachar({ tipo: "pausa" })}>
+        {estado.pausado ? ROTULOS.retomar : ROTULOS.pausar}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <PainelDePlacares />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:placar-ao-vivo-react-rxjs-derivados} traz o Placar ao
+Vivo no React com os derivados no RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:placar-ao-vivo-react-rxjs-derivados}O Placar ao Vivo no React com os derivados no RxJS.}
+\def\listagemalvo{code:placar-ao-vivo-react-rxjs-derivados}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/placar-ao-vivo/nucleo/react-rxjs-derivados/src/main.tsx
+type Estado = {
+  pausado: boolean;
+  // Os dois últimos lotes: o atual dá o placar, o anterior, os gols novos.
+  lotes: { anterior?: Lote; atual?: Lote };
+  // A hora em que chegou o último lote e a do último tique do relógio.
+  chegada: number | undefined;
+  agora: number;
+};
+
+// A hora vem na ação, e não do reducer, que tem de ser puro.
+type Acao =
+  | { tipo: "pausa" }
+  | { tipo: "lote"; lote: Lote; chegada: number }
+  | { tipo: "tique"; agora: number };
+
+function iniciar(): Estado {
+  return { pausado: false, lotes: {}, chegada: undefined, agora: Date.now() };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "pausa":
+      return { ...estado, pausado: !estado.pausado };
+    case "lote":
+      return {
+        ...estado,
+        lotes: { anterior: estado.lotes.atual, atual: acao.lote },
+        chegada: acao.chegada,
+      };
+    case "tique":
+      return { ...estado, agora: acao.agora };
+  }
+}
+
+// Os derivados da tela, que o map calcula a cada estado novo do scan.
+const derivar = (estado: Estado) => {
+  const { pausado, lotes, chegada, agora } = estado;
+  return {
+    ...estado,
+    situacao: pausado
+      ? MENSAGENS.pausado
+      : lotes.atual
+        ? ""
+        : MENSAGENS.aguardando,
+    atualizacao: formatarAtualizacao(chegada, agora),
+    linhas: JOGOS.map((jogo) => {
+      const placar = lotes.atual?.[jogo.codigo];
+      return {
+        codigo: jogo.codigo,
+        placar: formatarPlacar(placar),
+        tempo: formatarTempo(placar),
+        golsNovos: golsNovos(lotes.anterior?.[jogo.codigo], placar),
+      };
+    }),
+    rotuloDaPausa: pausado ? ROTULOS.retomar : ROTULOS.pausar,
+  };
+};
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+// scan só corre enquanto a tela está inscrita e recomeça do último estado
+// numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  // A vista é o estado com os derivados; o scan recomeça dela, e o
+  // reducer lê só as chaves do estado.
+  const vista$ = new BehaviorSubject(derivar(inicial));
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, vista$.getValue()), map(derivar)),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    inscrever: (aoMudar: () => void) => {
+      const inscricao = acumulado$.subscribe((vista) => {
+        vista$.next(vista);
+        aoMudar();
+      });
+      inscricao.add(registrarInscricao());
+      return () => inscricao.unsubscribe();
+    },
+    ler: () => vista$.getValue(),
+  };
+}
+
+function PainelDePlacares() {
+  const [loja] = useState(() => criarLoja(iniciar()));
+  const vista = useSyncExternalStore(loja.inscrever, loja.ler);
+  const despachar = loja.despachar;
+  const { pausado, situacao, atualizacao, linhas, rotuloDaPausa } = vista;
+
+  // A limpeza fecha a conexão ao pausar e ao sair da tela.
+  useEffect(() => {
+    if (pausado) return;
+    const conexao = new EventSource(URL_DOS_PLACARES);
+    conexao.addEventListener("message", (mensagem) => {
+      despachar({ tipo: "lote", lote: lerLote(mensagem), chegada: Date.now() });
+    });
+    return () => conexao.close();
+  }, [pausado]);
+
+  // O relógio vive com o painel, e não com a conexão: sem dependências, a
+  // limpeza o para só ao sair da tela.
+  useEffect(
+    () => iniciarRelogio(() => despachar({ tipo: "tique", agora: Date.now() })),
+    [],
+  );
+
+  return (
+    <section className="painel">
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+      <p className="atualizacao">{atualizacao}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Placar</th>
+            <th>Tempo</th>
+            <th>Gols novos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((linha) => (
+            <tr key={linha.codigo}>
+              <td>{linha.codigo}</td>
+              <td>{linha.placar}</td>
+              <td>{linha.tempo}</td>
+              <td>{linha.golsNovos}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className="pausa"
+        onClick={() => despachar({ tipo: "pausa" })}>
+        {rotuloDaPausa}
+      </button>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<PainelDePlacares />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\section{Reserva de Passagem}
+\label{sec:reserva}
+\subsection{Por atribuição}
+\label{sec:reserva-atribuicao}
+O Código \ref{code:reserva-de-passagem-web-component} traz a Reserva de
+Passagem no Web Component.
+\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-web-component}A Reserva de Passagem no Web Component.}
+\def\listagemalvo{code:reserva-de-passagem-web-component}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/reserva-de-passagem/nucleo/web-component/src/main.ts
+const modelo = /* HTML */ `
+  <section class="painel">
+    <form class="formulario" novalidate>
+      <label>
+        Tipo de viagem
+        <select name="tipo">
+          <option value="${TIPOS_DE_VIAGEM.ida}">Só ida</option>
+          <option value="${TIPOS_DE_VIAGEM.idaEVolta}">Ida e volta</option>
+        </select>
+      </label>
+
+      <label>
+        Data de ida
+        <input name="ida" placeholder="DD/MM/AAAA" />
+      </label>
+      <p class="erro" data-erro="ida" hidden></p>
+
+      <label>
+        Data de volta
+        <input name="volta" placeholder="DD/MM/AAAA" disabled />
+      </label>
+      <p class="erro" data-erro="volta" hidden></p>
+
+      <button type="submit">Reservar</button>
+    </form>
+    <p class="situacao" role="status"></p>
+  </section>
+`;
+
+type Campo = "ida" | "volta";
+
+class ReservaDePassagem extends HTMLElement {
+  private formulario!: HTMLFormElement;
+  private campos!: Record<Campo, HTMLInputElement>;
+  private tipo!: HTMLSelectElement;
+  private botaoDeReservar!: HTMLButtonElement;
+  private situacao!: HTMLParagraphElement;
+
+  // Estado da coordenação: o envio em andamento, que ignora o reenvio.
+  private controlador?: AbortController;
+
+  connectedCallback() {
+    this.innerHTML = modelo;
+    this.formulario = this.querySelector("form")!;
+    this.tipo = this.querySelector("select")!;
+    this.botaoDeReservar = this.querySelector("button")!;
+    this.situacao = this.querySelector(".situacao")!;
+    this.campos = { ida: this.campo("ida"), volta: this.campo("volta") };
+
+    this.campos.ida.value = hoje();
+    this.campos.volta.value = hoje();
+
+    for (const campo of Object.values(this.campos))
+      campo.addEventListener("input", () => this.validar());
+    this.tipo.addEventListener("change", () => this.tratarMudancaDeTipo());
+    this.formulario.addEventListener("submit", (evento) =>
+      this.tratarEnvio(evento),
+    );
+
+    this.validar();
+  }
+
+  // Sem isto, o envio continua fora da página.
+  disconnectedCallback() {
+    this.controlador?.abort();
+  }
+
+  private campo(nome: Campo): HTMLInputElement {
+    return this.querySelector(`input[name="${nome}"]`)!;
+  }
+
+  private tratarMudancaDeTipo() {
+    this.campos.volta.disabled = this.tipo.value !== TIPOS_DE_VIAGEM.idaEVolta;
+    this.validar();
+  }
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  private tratarEnvio(evento: SubmitEvent) {
+    evento.preventDefault();
+    if (this.controlador) return;
+    const reserva = {
+      tipo: this.tipo.value as TipoDeViagem,
+      ida: this.campos.ida.value,
+      volta: this.campos.volta.value,
+    };
+    const controlador = new AbortController();
+    this.controlador = controlador;
+    this.situacao.textContent = MENSAGENS.enviando;
+    enviarReserva(reserva, controlador.signal)
+      .then(
+        () => (this.situacao.textContent = confirmacaoDaReserva(reserva)),
+        (erro) => {
+          if (!foiCancelado(erro)) this.situacao.textContent = MENSAGENS.falha;
+        },
+      )
+      .finally(() => (this.controlador = undefined));
+  }
+
+  // Revalida o formulário inteiro a cada evento: mostra os erros e habilita
+  // o botão só se não houver erro nenhum.
+  private validar() {
+    const { ida, volta } = this.campos;
+    const idaEVolta = !volta.disabled;
+    const erroIda = erroDaData(ida.value);
+    const erroNaVolta = erroDaVolta(idaEVolta, ida.value, volta.value);
+
+    this.mostrarErro("ida", erroIda);
+    this.mostrarErro("volta", erroNaVolta);
+    this.botaoDeReservar.disabled = [erroIda, erroNaVolta].some(Boolean);
+  }
+
+  private mostrarErro(campo: Campo, erro: string | null) {
+    const paragrafo = this.querySelector<HTMLParagraphElement>(
+      `[data-erro="${campo}"]`,
+    )!;
+    this.campos[campo].setAttribute("aria-invalid", erro ? "true" : "false");
+    paragrafo.textContent = erro ?? "";
+    paragrafo.hidden = !erro;
+  }
+}
+
+customElements.define("reserva-de-passagem", ReservaDePassagem);
+
+hospedar((conteiner) => {
+  const reserva = document.createElement("reserva-de-passagem");
+  conteiner.append(reserva);
+  return () => reserva.remove();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-lit} traz a Reserva de Passagem no
+Lit.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-lit}A Reserva de Passagem no Lit.}
+\def\listagemalvo{code:reserva-de-passagem-lit}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/reserva-de-passagem/nucleo/lit/src/main.ts
+class ReservaDePassagem extends LitElement {
+  // Estado da tela: alterá-lo agenda o render() de novo.
+  @state() private tipo: TipoDeViagem = TIPOS_DE_VIAGEM.ida;
+  @state() private ida = hoje();
+  @state() private volta = hoje();
+  @state() private situacao = "";
+
+  // Estado da coordenação: o envio em andamento, que ignora o reenvio.
+  private controlador?: AbortController;
+
+  // Sem shadow DOM, como o Web Component, para o estilo.css valer.
+  protected override createRenderRoot() {
+    return this;
+  }
+
+  // Sem isto, o envio continua fora da página.
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.controlador?.abort();
+  }
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  private tratarEnvio(evento: SubmitEvent) {
+    evento.preventDefault();
+    if (this.controlador) return;
+    const reserva = { tipo: this.tipo, ida: this.ida, volta: this.volta };
+    const controlador = new AbortController();
+    this.controlador = controlador;
+    this.situacao = MENSAGENS.enviando;
+    enviarReserva(reserva, controlador.signal)
+      .then(
+        () => (this.situacao = confirmacaoDaReserva(reserva)),
+        (erro) => {
+          if (!foiCancelado(erro)) this.situacao = MENSAGENS.falha;
+        },
+      )
+      .finally(() => (this.controlador = undefined));
+  }
+
+  // Revalida o formulário inteiro a cada render(): mostra os erros e
+  // habilita o botão só se não houver erro nenhum.
+  override render() {
+    const idaEVolta = this.tipo === TIPOS_DE_VIAGEM.idaEVolta;
+    const erroIda = erroDaData(this.ida);
+    const erroNaVolta = erroDaVolta(idaEVolta, this.ida, this.volta);
+    const temErro = [erroIda, erroNaVolta].some(Boolean);
+
+    return html`
+      <section class="painel">
+        <form class="formulario" novalidate @submit=${this.tratarEnvio}>
+          <label>
+            Tipo de viagem
+            <select
+              name="tipo"
+              @change=${(evento: Event) =>
+                (this.tipo = (evento.target as HTMLSelectElement)
+                  .value as TipoDeViagem)}>
+              <option value=${TIPOS_DE_VIAGEM.ida}>Só ida</option>
+              <option value=${TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+            </select>
+          </label>
+
+          <label>
+            Data de ida
+            <input
+              name="ida"
+              placeholder="DD/MM/AAAA"
+              .value=${this.ida}
+              aria-invalid=${erroIda ? "true" : "false"}
+              @input=${(evento: Event) =>
+                (this.ida = (evento.target as HTMLInputElement).value)} />
+          </label>
+          ${erroIda ? html`<p class="erro">${erroIda}</p>` : nothing}
+
+          <label>
+            Data de volta
+            <input
+              name="volta"
+              placeholder="DD/MM/AAAA"
+              .value=${this.volta}
+              ?disabled=${!idaEVolta}
+              aria-invalid=${erroNaVolta ? "true" : "false"}
+              @input=${(evento: Event) =>
+                (this.volta = (evento.target as HTMLInputElement).value)} />
+          </label>
+          ${erroNaVolta ? html`<p class="erro">${erroNaVolta}</p>` : nothing}
+
+          <button type="submit" ?disabled=${temErro}>Reservar</button>
+        </form>
+        <p class="situacao" role="status">${this.situacao}</p>
+      </section>
+    `;
+  }
+}
+
+customElements.define("reserva-de-passagem", ReservaDePassagem);
+
+hospedar((conteiner) => {
+  const reserva = document.createElement("reserva-de-passagem");
+  conteiner.append(reserva);
+  return () => reserva.remove();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-react} traz a Reserva de Passagem no
+React.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-react}A Reserva de Passagem no React.}
+\def\listagemalvo{code:reserva-de-passagem-react}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/react/src/main.tsx
+function ReservaDePassagem() {
+  const [tipo, setTipo] = useState<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
+  const [ida, setIda] = useState(hoje);
+  const [volta, setVolta] = useState(hoje);
+  const [situacao, setSituacao] = useState("");
+  // O envio em andamento, que ignora o reenvio.
+  const controlador = useRef<AbortController | null>(null);
+
+  // Sem isto, o envio continua fora da página.
+  useEffect(() => () => controlador.current?.abort(), []);
+
+  // Os erros são derivados do estado a cada renderização.
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = erroDaData(ida);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: FormEvent) {
+    evento.preventDefault();
+    if (controlador.current) return;
+    const reserva = { tipo, ida, volta };
+    const atual = new AbortController();
+    controlador.current = atual;
+    setSituacao(MENSAGENS.enviando);
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => setSituacao(confirmacaoDaReserva(reserva)),
+        (erro) => {
+          if (!foiCancelado(erro)) setSituacao(MENSAGENS.falha);
+        },
+      )
+      .finally(() => (controlador.current = null));
+  }
+
+  return (
+    <section className="painel">
+      <form className="formulario" noValidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo}
+            onChange={(e) => setTipo(e.target.value as TipoDeViagem)}>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida}
+            aria-invalid={Boolean(erroIda)}
+            onChange={(e) => setIda(e.target.value)}
+          />
+        </label>
+        {erroIda && <p className="erro">{erroIda}</p>}
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta}
+            disabled={!idaEVolta}
+            aria-invalid={Boolean(erroNaVolta)}
+            onChange={(e) => setVolta(e.target.value)}
+          />
+        </label>
+        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
+
+        <button type="submit" disabled={temErro}>
+          Reservar
+        </button>
+      </form>
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<ReservaDePassagem />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-solid} traz a Reserva de Passagem no
+Solid.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-solid}A Reserva de Passagem no Solid.}
+\def\listagemalvo{code:reserva-de-passagem-solid}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/solid/src/main.tsx
+function ReservaDePassagem() {
+  const [tipo, setTipo] = createSignal<TipoDeViagem>(TIPOS_DE_VIAGEM.ida);
+  const [ida, setIda] = createSignal(hoje());
+  const [volta, setVolta] = createSignal(hoje());
+  const [situacao, setSituacao] = createSignal("");
+  // O envio em andamento, que ignora o reenvio.
+  let controlador: AbortController | undefined;
+
+  // Sem isto, o envio continua fora da página.
+  onSettled(() => () => controlador?.abort());
+
+  // Cada erro é um valor derivado: recalcula só quando os signals que ele lê
+  // se alteram, e atualiza só os pontos da tela que o leem.
+  const idaEVolta = () => tipo() === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = createMemo(() => erroDaData(ida()));
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), ida(), volta()),
+  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: SubmitEvent) {
+    evento.preventDefault();
+    if (controlador) return;
+    const reserva = { tipo: tipo(), ida: ida(), volta: volta() };
+    const atual = new AbortController();
+    controlador = atual;
+    setSituacao(MENSAGENS.enviando);
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => setSituacao(confirmacaoDaReserva(reserva)),
+        (erro) => {
+          if (!foiCancelado(erro)) setSituacao(MENSAGENS.falha);
+        },
+      )
+      .finally(() => (controlador = undefined));
+  }
+
+  return (
+    <section class="painel">
+      <form class="formulario" novalidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo()}
+            onChange={(e) => setTipo(e.currentTarget.value as TipoDeViagem)}>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida()}
+            aria-invalid={erroIda() ? "true" : "false"}
+            onInput={(e) => setIda(e.currentTarget.value)}
+          />
+        </label>
+        <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta()}
+            disabled={!idaEVolta()}
+            aria-invalid={erroNaVolta() ? "true" : "false"}
+            onInput={(e) => setVolta(e.currentTarget.value)}
+          />
+        </label>
+        <Show when={erroNaVolta()}>
+          {(erro) => <p class="erro">{erro()}</p>}
+        </Show>
+
+        <button type="submit" disabled={temErro()}>
+          Reservar
+        </button>
+      </form>
+      <p class="situacao" role="status">
+        {situacao()}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <ReservaDePassagem />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\subsection{Por mensagem}
+\label{sec:reserva-mensagem}
+O Código \ref{code:reserva-de-passagem-react-reducer} traz a Reserva de
+Passagem no React com \texttt{useReducer}.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-react-reducer}A Reserva de Passagem no React com \texttt{useReducer}.}
+\def\listagemalvo{code:reserva-de-passagem-react-reducer}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/react-reducer/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+function ReservaDePassagem() {
+  const [estado, despachar] = useReducer(reducer, null, inicial);
+  const { tipo, ida, volta, situacao } = estado;
+  // O envio em andamento, que ignora o reenvio.
+  const controlador = useRef<AbortController | null>(null);
+
+  // Sem isto, o envio continua fora da página.
+  useEffect(() => () => controlador.current?.abort(), []);
+
+  // Os erros são derivados do estado a cada renderização.
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = erroDaData(ida);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: FormEvent) {
+    evento.preventDefault();
+    if (controlador.current) return;
+    const reserva = { tipo, ida, volta };
+    const atual = new AbortController();
+    controlador.current = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador.current = null));
+  }
+
+  return (
+    <section className="painel">
+      <form className="formulario" noValidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo}
+            onChange={(e) =>
+              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida}
+            aria-invalid={Boolean(erroIda)}
+            onChange={(e) => despachar({ tipo: "ida", valor: e.target.value })}
+          />
+        </label>
+        {erroIda && <p className="erro">{erroIda}</p>}
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta}
+            disabled={!idaEVolta}
+            aria-invalid={Boolean(erroNaVolta)}
+            onChange={(e) =>
+              despachar({ tipo: "volta", valor: e.target.value })
+            }
+          />
+        </label>
+        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
+
+        <button type="submit" disabled={temErro}>
+          Reservar
+        </button>
+      </form>
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<ReservaDePassagem />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-solid-reducer} traz a Reserva de
+Passagem no Solid com mensagem.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-solid-reducer}A Reserva de Passagem no Solid com mensagem.}
+\def\listagemalvo{code:reserva-de-passagem-solid-reducer}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/solid-reducer/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+function ReservaDePassagem() {
+  // O setter troca o primeiro nível pelo objeto que o reducer devolve e
+  // notifica só as chaves que mudaram; a chave que o objeto omitisse sairia
+  // do store.
+  const [estado, setEstado] = createStore(inicial());
+  const despachar = (acao: Acao) =>
+    setEstado(() => reducer(snapshot(estado), acao));
+  // O envio em andamento, que ignora o reenvio.
+  let controlador: AbortController | undefined;
+
+  // Sem isto, o envio continua fora da página.
+  onSettled(() => () => controlador?.abort());
+
+  // Cada erro é um valor derivado: recalcula só quando as chaves do store que
+  // ele lê se alteram, e atualiza só os pontos da tela que o leem.
+  const idaEVolta = () => estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = createMemo(() => erroDaData(estado.ida));
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), estado.ida, estado.volta),
+  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: SubmitEvent) {
+    evento.preventDefault();
+    if (controlador) return;
+    const reserva = { tipo: estado.tipo, ida: estado.ida, volta: estado.volta };
+    const atual = new AbortController();
+    controlador = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador = undefined));
+  }
+
+  return (
+    <section class="painel">
+      <form class="formulario" novalidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={estado.tipo}
+            onChange={(e) =>
+              despachar({
+                tipo: "tipo",
+                valor: e.currentTarget.value as TipoDeViagem,
+              })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={estado.ida}
+            aria-invalid={erroIda() ? "true" : "false"}
+            onInput={(e) =>
+              despachar({ tipo: "ida", valor: e.currentTarget.value })
+            }
+          />
+        </label>
+        <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={estado.volta}
+            disabled={!idaEVolta()}
+            aria-invalid={erroNaVolta() ? "true" : "false"}
+            onInput={(e) =>
+              despachar({ tipo: "volta", valor: e.currentTarget.value })
+            }
+          />
+        </label>
+        <Show when={erroNaVolta()}>
+          {(erro) => <p class="erro">{erro()}</p>}
+        </Show>
+
+        <button type="submit" disabled={temErro()}>
+          Reservar
+        </button>
+      </form>
+      <p class="situacao" role="status">
+        {estado.situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <ReservaDePassagem />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\subsection{Por acumulação}
+\label{sec:reserva-acumulacao}
+O Código \ref{code:reserva-de-passagem-react-rxjs} traz a Reserva de
+Passagem no React com RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-react-rxjs}A Reserva de Passagem no React com RxJS.}
+\def\listagemalvo{code:reserva-de-passagem-react-rxjs}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/react-rxjs/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+// scan só corre enquanto a tela está inscrita e recomeça do último estado
+// numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  const estado$ = new BehaviorSubject(inicial);
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, estado$.getValue())),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    inscrever: (aoMudar: () => void) => {
+      const inscricao = acumulado$.subscribe((estado) => {
+        estado$.next(estado);
+        aoMudar();
+      });
+      inscricao.add(registrarInscricao());
+      return () => inscricao.unsubscribe();
+    },
+    ler: () => estado$.getValue(),
+  };
+}
+
+function ReservaDePassagem() {
+  const [loja] = useState(() => criarLoja(inicial()));
+  const estado = useSyncExternalStore(loja.inscrever, loja.ler);
+  const despachar = loja.despachar;
+  const { tipo, ida, volta, situacao } = estado;
+  // O envio em andamento, que ignora o reenvio.
+  const controlador = useRef<AbortController | null>(null);
+
+  // Sem isto, o envio continua fora da página.
+  useEffect(() => () => controlador.current?.abort(), []);
+
+  // Os erros são derivados do estado a cada renderização.
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = erroDaData(ida);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: FormEvent) {
+    evento.preventDefault();
+    if (controlador.current) return;
+    const reserva = { tipo, ida, volta };
+    const atual = new AbortController();
+    controlador.current = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador.current = null));
+  }
+
+  return (
+    <section className="painel">
+      <form className="formulario" noValidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo}
+            onChange={(e) =>
+              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida}
+            aria-invalid={Boolean(erroIda)}
+            onChange={(e) => despachar({ tipo: "ida", valor: e.target.value })}
+          />
+        </label>
+        {erroIda && <p className="erro">{erroIda}</p>}
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta}
+            disabled={!idaEVolta}
+            aria-invalid={Boolean(erroNaVolta)}
+            onChange={(e) =>
+              despachar({ tipo: "volta", valor: e.target.value })
+            }
+          />
+        </label>
+        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
+
+        <button type="submit" disabled={temErro}>
+          Reservar
+        </button>
+      </form>
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<ReservaDePassagem />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-solid-rxjs} traz a Reserva de
+Passagem no Solid com RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-solid-rxjs}A Reserva de Passagem no Solid com RxJS.}
+\def\listagemalvo{code:reserva-de-passagem-solid-rxjs}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/solid-rxjs/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o store derivado recebe pelo
+// from. O scan só corre enquanto a tela está inscrita e recomeça do último
+// estado numa inscrição nova; o from desinscreve ao sair da tela.
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  const estado$ = new BehaviorSubject(inicial);
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, estado$.getValue())),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    estado$: new Observable<Estado>((assinante) => {
+      const inscricao = acumulado$.subscribe((estado) => estado$.next(estado));
+      inscricao.add(estado$.subscribe(assinante));
+      inscricao.add(registrarInscricao());
+      return inscricao;
+    }),
+  };
+}
+
+function ReservaDePassagem() {
+  // A loja e o store começam do mesmo estado, com as datas do dia em que a
+  // tela se abre.
+  const semente = inicial();
+  const loja = criarLoja(semente);
+  // O store derivado recebe cada estado que o fluxo emite e notifica só as
+  // chaves que mudaram. O shallow troca os valores por referência, como o
+  // setter do Solid com reducer: sem ele, o store encaixaria os objetos
+  // aninhados que chegam do fluxo nos que já guarda.
+  const [estado] = createStore<Estado>(() => from(loja.estado$), semente, {
+    shallow: true,
+  });
+  const despachar = loja.despachar;
+  // O envio em andamento, que ignora o reenvio.
+  let controlador: AbortController | undefined;
+
+  // Sem isto, o envio continua fora da página.
+  onSettled(() => () => controlador?.abort());
+
+  // Cada erro é um valor derivado: recalcula só quando as chaves do store que
+  // ele lê se alteram, e atualiza só os pontos da tela que o leem.
+  const idaEVolta = () => estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = createMemo(() => erroDaData(estado.ida));
+  const erroNaVolta = createMemo(() =>
+    erroDaVolta(idaEVolta(), estado.ida, estado.volta),
+  );
+  const temErro = createMemo(() => [erroIda(), erroNaVolta()].some(Boolean));
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: SubmitEvent) {
+    evento.preventDefault();
+    if (controlador) return;
+    const reserva = { tipo: estado.tipo, ida: estado.ida, volta: estado.volta };
+    const atual = new AbortController();
+    controlador = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador = undefined));
+  }
+
+  return (
+    <section class="painel">
+      <form class="formulario" novalidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={estado.tipo}
+            onChange={(e) =>
+              despachar({
+                tipo: "tipo",
+                valor: e.currentTarget.value as TipoDeViagem,
+              })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={estado.ida}
+            aria-invalid={erroIda() ? "true" : "false"}
+            onInput={(e) =>
+              despachar({ tipo: "ida", valor: e.currentTarget.value })
+            }
+          />
+        </label>
+        <Show when={erroIda()}>{(erro) => <p class="erro">{erro()}</p>}</Show>
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={estado.volta}
+            disabled={!idaEVolta()}
+            aria-invalid={erroNaVolta() ? "true" : "false"}
+            onInput={(e) =>
+              despachar({ tipo: "volta", valor: e.currentTarget.value })
+            }
+          />
+        </label>
+        <Show when={erroNaVolta()}>
+          {(erro) => <p class="erro">{erro()}</p>}
+        </Show>
+
+        <button type="submit" disabled={temErro()}>
+          Reservar
+        </button>
+      </form>
+      <p class="situacao" role="status">
+        {estado.situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => render(() => <ReservaDePassagem />, conteiner));
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:reserva-de-passagem-react-rxjs-derivados} traz a Reserva
+de Passagem no React com os derivados no RxJS.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:reserva-de-passagem-react-rxjs-derivados}A Reserva de Passagem no React com os derivados no RxJS.}
+\def\listagemalvo{code:reserva-de-passagem-react-rxjs-derivados}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/reserva-de-passagem/nucleo/react-rxjs-derivados/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+// A ponte do fluxo de ações à tela: o scan acumula as ações pelo reducer, e
+// o BehaviorSubject guarda o último estado, que o useSyncExternalStore lê. O
+// scan só corre enquanto a tela está inscrita e recomeça do último estado
+// numa inscrição nova; a desinscrição do React, ao sair da tela, o desliga.
+// Os derivados da tela, que o map calcula a cada estado novo do scan.
+const derivar = (estado: Estado) => {
+  const idaEVolta = estado.tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = erroDaData(estado.ida);
+  const erroNaVolta = erroDaVolta(idaEVolta, estado.ida, estado.volta);
+  return {
+    ...estado,
+    idaEVolta,
+    erroIda,
+    erroNaVolta,
+    temErro: [erroIda, erroNaVolta].some(Boolean),
+  };
+};
+
+function criarLoja(inicial: Estado) {
+  const acoes$ = new Subject<Acao>();
+  // A vista é o estado com os derivados; o scan recomeça dela, e o
+  // reducer lê só as chaves do estado.
+  const vista$ = new BehaviorSubject(derivar(inicial));
+  const acumulado$ = defer(() =>
+    acoes$.pipe(scan(reducer, vista$.getValue()), map(derivar)),
+  );
+  return {
+    despachar: (acao: Acao) => acoes$.next(acao),
+    inscrever: (aoMudar: () => void) => {
+      const inscricao = acumulado$.subscribe((vista) => {
+        vista$.next(vista);
+        aoMudar();
+      });
+      inscricao.add(registrarInscricao());
+      return () => inscricao.unsubscribe();
+    },
+    ler: () => vista$.getValue(),
+  };
+}
+
+function ReservaDePassagem() {
+  const [loja] = useState(() => criarLoja(inicial()));
+  const vista = useSyncExternalStore(loja.inscrever, loja.ler);
+  const despachar = loja.despachar;
+  const { tipo, ida, volta, situacao } = vista;
+  const { idaEVolta, erroIda, erroNaVolta, temErro } = vista;
+  // O envio em andamento, que ignora o reenvio.
+  const controlador = useRef<AbortController | null>(null);
+
+  // Sem isto, o envio continua fora da página.
+  useEffect(() => () => controlador.current?.abort(), []);
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: FormEvent) {
+    evento.preventDefault();
+    if (controlador.current) return;
+    const reserva = { tipo, ida, volta };
+    const atual = new AbortController();
+    controlador.current = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador.current = null));
+  }
+
+  return (
+    <section className="painel">
+      <form className="formulario" noValidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo}
+            onChange={(e) =>
+              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida}
+            aria-invalid={Boolean(erroIda)}
+            onChange={(e) => despachar({ tipo: "ida", valor: e.target.value })}
+          />
+        </label>
+        {erroIda && <p className="erro">{erroIda}</p>}
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta}
+            disabled={!idaEVolta}
+            aria-invalid={Boolean(erroNaVolta)}
+            onChange={(e) =>
+              despachar({ tipo: "volta", valor: e.target.value })
+            }
+          />
+        </label>
+        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
+
+        <button type="submit" disabled={temErro}>
+          Reservar
+        </button>
+      </form>
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<ReservaDePassagem />);
+  return () => raiz.unmount();
+});
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+\section{Planilha}
+\label{sec:planilha}
+O Código \ref{code:planilha-web-component} traz a Planilha no Web Component.
+\notamudou{\textbf{A análise pelas Dimensões Cognitivas entra nesta seção}, junto das listagens.}
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:planilha-web-component}A Planilha no Web Component.}
+\def\listagemalvo{code:planilha-web-component}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/planilha/nucleo/web-component/src/main.ts
+const modelo = /* HTML */ `
+  <main class="planilha">
+    <h1>Orçamento do mês</h1>
+    <div class="barra">
+      <label for="formula"></label>
+      <input id="formula" autocomplete="off" />
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Célula</th>
+          <th>Item</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="mensagem" role="status"></p>
+  </main>
+`;
+
+interface Linha {
+  botao: HTMLButtonElement;
+  valor: HTMLTableCellElement;
+}
+
+class OrcamentoDoMes extends HTMLElement {
+  private rotulo!: HTMLLabelElement;
+  private campo!: HTMLInputElement;
+  private mensagem!: HTMLParagraphElement;
+  private linhas = new Map<string, Linha>();
+
+  // O estado: a fórmula e o valor de cada célula, as células que citam cada
+  // uma (as arestas do grafo, refeitas quando uma fórmula muda) e a
+  // selecionada. O rascunho é o texto do campo.
+  private formulas = new Map<string, string>();
+  private valores = new Map<string, Valor>();
+  private dependentes = new Map<string, Set<string>>();
+  private selecionada = CELULAS[0].nome;
+
+  connectedCallback() {
+    this.innerHTML = modelo;
+    this.rotulo = this.querySelector("label")!;
+    this.campo = this.querySelector("input")!;
+    this.mensagem = this.querySelector(".mensagem")!;
+    const corpo = this.querySelector("tbody")!;
+    for (const { nome, item, inicial } of CELULAS) {
+      const linha = document.createElement("tr");
+      const cabeca = document.createElement("th");
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = nome;
+      botao.addEventListener("click", () => this.selecionar(nome));
+      cabeca.append(botao);
+      const descricao = document.createElement("td");
+      descricao.textContent = item;
+      const valor = document.createElement("td");
+      valor.className = "valor";
+      linha.append(cabeca, descricao, valor);
+      corpo.append(linha);
+      this.linhas.set(nome, { botao, valor });
+      this.formulas.set(nome, inicial);
+      this.dependentes.set(nome, new Set());
+    }
+    for (const [nome, formula] of this.formulas) {
+      for (const citada of referencias(formula)) {
+        this.dependentes.get(citada)!.add(nome);
+      }
+    }
+    // Na abertura, cada célula se avalia uma vez: a que cita outra ainda não
+    // avaliada avalia aquela antes.
+    const calcular = (nome: string): Valor => {
+      if (!this.valores.has(nome)) {
+        this.valores.set(nome, avaliar(this.formulas.get(nome)!, calcular));
+      }
+      return this.valores.get(nome)!;
+    };
+    for (const nome of this.formulas.keys()) {
+      calcular(nome);
+      this.mostrarValor(nome);
+    }
+
+    this.campo.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") {
+        this.aplicar(this.selecionada, this.campo.value);
+      } else if (evento.key === "Escape") {
+        this.campo.value = this.formulas.get(this.selecionada)!;
+      }
+    });
+    this.selecionar(this.selecionada);
+  }
+
+  // Mostrar a fórmula da célula descarta o rascunho.
+  private selecionar(nome: string) {
+    this.selecionada = nome;
+    for (const [outra, { botao }] of this.linhas) {
+      botao.setAttribute("aria-pressed", String(outra === nome));
+    }
+    this.rotulo.textContent = nome;
+    this.campo.value = this.formulas.get(nome)!;
+    this.mostrarMensagem();
+  }
+
+  private aplicar(nome: string, formula: string) {
+    if (formula === this.formulas.get(nome)) return;
+    for (const citada of referencias(this.formulas.get(nome)!)) {
+      this.dependentes.get(citada)!.delete(nome);
+    }
+    this.formulas.set(nome, formula);
+    for (const citada of referencias(formula)) {
+      this.dependentes.get(citada)!.add(nome);
+    }
+    this.propagar(nome);
+    this.mostrarMensagem();
+  }
+
+  // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
+  // só a que cita uma célula que mudou de valor.
+  private propagar(origem: string) {
+    const ordem: string[] = [];
+    const visitadas = new Set<string>();
+    const visitar = (nome: string) => {
+      if (visitadas.has(nome)) return;
+      visitadas.add(nome);
+      for (const dependente of this.dependentes.get(nome)!) visitar(dependente);
+      ordem.unshift(nome);
+    };
+    visitar(origem);
+
+    const mudaram = new Set<string>();
+    for (const nome of ordem) {
+      const formula = this.formulas.get(nome)!;
+      if (
+        nome !== origem &&
+        !referencias(formula).some((citada) => mudaram.has(citada))
+      ) {
+        continue;
+      }
+      const valor = avaliar(formula, (citada) => this.valores.get(citada)!);
+      if (valor === this.valores.get(nome)) continue;
+      this.valores.set(nome, valor);
+      mudaram.add(nome);
+      this.mostrarValor(nome);
+    }
+  }
+
+  private mostrarValor(nome: string) {
+    this.linhas.get(nome)!.valor.textContent = formatar(
+      this.valores.get(nome)!,
+    );
+  }
+
+  private mostrarMensagem() {
+    this.mensagem.textContent =
+      this.valores.get(this.selecionada) === ERRO ? MENSAGEM_DE_ERRO : "";
+  }
+}
+
+customElements.define("orcamento-do-mes", OrcamentoDoMes);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:planilha-lit} traz a Planilha no Lit.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:planilha-lit}A Planilha no Lit.}
+\def\listagemalvo{code:planilha-lit}%
+\begin{minted}[]{typescript}
+// interfaces-graficas/planilha/nucleo/lit/src/main.ts
+class OrcamentoDoMes extends LitElement {
+  // O estado: a fórmula e o valor de cada célula, as células que citam cada
+  // uma (as arestas do grafo, refeitas quando uma fórmula muda), a
+  // selecionada e o rascunho, o texto do campo. Os mapas da fórmula e do
+  // valor se trocam por uma cópia a cada alteração, porque o Lit compara
+  // o @state() por referência e só agenda o render() de novo quando ela
+  // muda. As arestas não aparecem na tela, não são @state() e se alteram
+  // no lugar, como no Web Component.
+  @state() private formulas: ReadonlyMap<string, string> = new Map();
+  @state() private valores: ReadonlyMap<string, Valor> = new Map();
+  private dependentes = new Map<string, Set<string>>();
+  @state() private selecionada = CELULAS[0].nome;
+  @state() private rascunho = "";
+
+  // Sem shadow DOM, como o Web Component, para o estilo.css valer.
+  protected override createRenderRoot() {
+    return this;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    const formulas = new Map<string, string>();
+    for (const { nome, inicial } of CELULAS) {
+      formulas.set(nome, inicial);
+      this.dependentes.set(nome, new Set());
+    }
+    for (const [nome, formula] of formulas) {
+      for (const citada of referencias(formula)) {
+        this.dependentes.get(citada)!.add(nome);
+      }
+    }
+    // Na abertura, cada célula se avalia uma vez: a que cita outra ainda não
+    // avaliada avalia aquela antes.
+    const valores = new Map<string, Valor>();
+    const calcular = (nome: string): Valor => {
+      if (!valores.has(nome)) {
+        valores.set(nome, avaliar(formulas.get(nome)!, calcular));
+      }
+      return valores.get(nome)!;
+    };
+    for (const nome of formulas.keys()) calcular(nome);
+    this.formulas = formulas;
+    this.valores = valores;
+    this.selecionar(this.selecionada);
+  }
+
+  private tratarTecla(evento: KeyboardEvent) {
+    if (evento.key === "Enter") {
+      this.aplicar(this.selecionada, this.rascunho);
+    } else if (evento.key === "Escape") {
+      this.rascunho = this.formulas.get(this.selecionada)!;
+    }
+  }
+
+  // Mostrar a fórmula da célula descarta o rascunho.
+  private selecionar(nome: string) {
+    this.selecionada = nome;
+    this.rascunho = this.formulas.get(nome)!;
+  }
+
+  private aplicar(nome: string, formula: string) {
+    if (formula === this.formulas.get(nome)) return;
+    for (const citada of referencias(this.formulas.get(nome)!)) {
+      this.dependentes.get(citada)!.delete(nome);
+    }
+    this.formulas = new Map(this.formulas).set(nome, formula);
+    for (const citada of referencias(formula)) {
+      this.dependentes.get(citada)!.add(nome);
+    }
+    this.propagar(nome);
+  }
+
+  // Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
+  // só a que cita uma célula que mudou de valor.
+  private propagar(origem: string) {
+    const ordem: string[] = [];
+    const visitadas = new Set<string>();
+    const visitar = (nome: string) => {
+      if (visitadas.has(nome)) return;
+      visitadas.add(nome);
+      for (const dependente of this.dependentes.get(nome)!) visitar(dependente);
+      ordem.unshift(nome);
+    };
+    visitar(origem);
+
+    const valores = new Map(this.valores);
+    const mudaram = new Set<string>();
+    for (const nome of ordem) {
+      const formula = this.formulas.get(nome)!;
+      if (
+        nome !== origem &&
+        !referencias(formula).some((citada) => mudaram.has(citada))
+      ) {
+        continue;
+      }
+      const valor = avaliar(formula, (citada) => valores.get(citada)!);
+      if (valor === valores.get(nome)) continue;
+      valores.set(nome, valor);
+      mudaram.add(nome);
+    }
+    this.valores = valores;
+  }
+
+  override render() {
+    const mensagem =
+      this.valores.get(this.selecionada) === ERRO ? MENSAGEM_DE_ERRO : "";
+
+    return html`
+      <main class="planilha">
+        <h1>Orçamento do mês</h1>
+        <div class="barra">
+          <label for="formula">${this.selecionada}</label>
+          <input
+            id="formula"
+            autocomplete="off"
+            .value=${this.rascunho}
+            @input=${(evento: Event) =>
+              (this.rascunho = (evento.target as HTMLInputElement).value)}
+            @keydown=${this.tratarTecla} />
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Célula</th>
+              <th>Item</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${CELULAS.map(
+              ({ nome, item }) => html`
+                <tr>
+                  <th>
+                    <button
+                      type="button"
+                      aria-pressed=${String(nome === this.selecionada)}
+                      @click=${() => this.selecionar(nome)}>
+                      ${nome}
+                    </button>
+                  </th>
+                  <td>${item}</td>
+                  <td class="valor">${formatar(this.valores.get(nome)!)}</td>
+                </tr>
+              `,
+            )}
+          </tbody>
+        </table>
+        <p class="mensagem" role="status">${mensagem}</p>
+      </main>
+    `;
+  }
+}
+
+customElements.define("orcamento-do-mes", OrcamentoDoMes);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:planilha-react} traz a Planilha no React.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:planilha-react}A Planilha no React.}
+\def\listagemalvo{code:planilha-react}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/planilha/nucleo/react/src/main.tsx
+type Formulas = ReadonlyMap<string, string>;
+type Valores = ReadonlyMap<string, Valor>;
+type Dependentes = Map<string, Set<string>>;
+
+const INICIAIS: Formulas = new Map(CELULAS.map((c) => [c.nome, c.inicial]));
+
+// As células que citam cada uma: as arestas do grafo.
+function ligar(formulas: Formulas): Dependentes {
+  const dependentes: Dependentes = new Map();
+  for (const nome of formulas.keys()) dependentes.set(nome, new Set());
+  for (const [nome, formula] of formulas) {
+    for (const citada of referencias(formula)) {
+      dependentes.get(citada)!.add(nome);
+    }
+  }
+  return dependentes;
+}
+
+// Na abertura, cada célula se avalia uma vez: a que cita outra ainda não
+// avaliada avalia aquela antes.
+function abrir(formulas: Formulas): Valores {
+  const valores = new Map<string, Valor>();
+  const calcular = (nome: string): Valor => {
+    if (!valores.has(nome)) {
+      valores.set(nome, avaliar(formulas.get(nome)!, calcular));
+    }
+    return valores.get(nome)!;
+  };
+  for (const nome of formulas.keys()) calcular(nome);
+  return valores;
+}
+
+// Avalia a célula e, na ordem das dependências, cada dependente uma vez, e
+// só a que cita uma célula que mudou de valor. Devolve os valores novos,
+// sem alterar os de antes.
+function propagar(
+  formulas: Formulas,
+  valores: Valores,
+  dependentes: Dependentes,
+  origem: string,
+): Valores {
+  const ordem: string[] = [];
+  const visitadas = new Set<string>();
+  const visitar = (nome: string) => {
+    if (visitadas.has(nome)) return;
+    visitadas.add(nome);
+    for (const dependente of dependentes.get(nome)!) visitar(dependente);
+    ordem.unshift(nome);
+  };
+  visitar(origem);
+
+  const novos = new Map(valores);
+  const mudaram = new Set<string>();
+  for (const nome of ordem) {
+    const formula = formulas.get(nome)!;
+    if (
+      nome !== origem &&
+      !referencias(formula).some((citada) => mudaram.has(citada))
+    ) {
+      continue;
+    }
+    const valor = avaliar(formula, (citada) => novos.get(citada)!);
+    if (valor === novos.get(nome)) continue;
+    novos.set(nome, valor);
+    mudaram.add(nome);
+  }
+  return novos;
+}
+
+function OrcamentoDoMes() {
+  // Os mapas da fórmula e do valor se trocam por uma cópia a cada
+  // alteração. Os valores ficam no estado, e não se derivam a cada
+  // renderização: derivados, a renderização avaliaria as oito células, e
+  // não só as dependentes da alterada.
+  const [formulas, setFormulas] = useState(INICIAIS);
+  const [valores, setValores] = useState(() => abrir(INICIAIS));
+  // As arestas não aparecem na tela: ficam numa ref, que se altera no
+  // lugar sem renderizar de novo, e se criam uma vez, na primeira
+  // renderização.
+  const dependentes = useRef<Dependentes | null>(null);
+  dependentes.current ??= ligar(INICIAIS);
+  const [selecionada, setSelecionada] = useState(CELULAS[0].nome);
+  const [rascunho, setRascunho] = useState(INICIAIS.get(CELULAS[0].nome)!);
+
+  // Mostrar a fórmula da célula descarta o rascunho.
+  function selecionar(nome: string) {
+    setSelecionada(nome);
+    setRascunho(formulas.get(nome)!);
+  }
+
+  function aplicar() {
+    if (rascunho === formulas.get(selecionada)) return;
+    const arestas = dependentes.current!;
+    for (const citada of referencias(formulas.get(selecionada)!)) {
+      arestas.get(citada)!.delete(selecionada);
+    }
+    for (const citada of referencias(rascunho)) {
+      arestas.get(citada)!.add(selecionada);
+    }
+    const novas = new Map(formulas).set(selecionada, rascunho);
+    setFormulas(novas);
+    setValores(propagar(novas, valores, arestas, selecionada));
+  }
+
+  return (
+    <main className="planilha">
+      <h1>Orçamento do mês</h1>
+      <div className="barra">
+        <label htmlFor="formula">{selecionada}</label>
+        <input
+          id="formula"
+          autoComplete="off"
+          value={rascunho}
+          onChange={(evento) => setRascunho(evento.target.value)}
+          onKeyDown={(evento) => {
+            if (evento.key === "Enter") aplicar();
+            else if (evento.key === "Escape")
+              setRascunho(formulas.get(selecionada)!);
+          }}
+        />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Célula</th>
+            <th>Item</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {CELULAS.map(({ nome, item }) => (
+            <tr key={nome}>
+              <th>
+                <button
+                  type="button"
+                  aria-pressed={nome === selecionada}
+                  onClick={() => selecionar(nome)}>
+                  {nome}
+                </button>
+              </th>
+              <td>{item}</td>
+              <td className="valor">{formatar(valores.get(nome)!)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mensagem" role="status">
+        {valores.get(selecionada) === ERRO ? MENSAGEM_DE_ERRO : ""}
+      </p>
+    </main>
+  );
+}
+
+createRoot(document.getElementById("raiz")!).render(<OrcamentoDoMes />);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}
+
+O Código \ref{code:planilha-solid} traz a Planilha no Solid.
+
+\begin{listagemcorrida}
+\captionof{listing}{\label{code:planilha-solid}A Planilha no Solid.}
+\def\listagemalvo{code:planilha-solid}%
+\begin{minted}[]{tsx}
+// interfaces-graficas/planilha/nucleo/solid/src/main.tsx
+function OrcamentoDoMes() {
+  // A fórmula de cada célula, num signal, no Map pelo nome da célula, como
+  // os mapas do React e do Lit.
+  const celulas = new Map<
+    string,
+    { formula: Accessor<string>; alterar: Setter<string> }
+  >();
+  for (const { nome, inicial } of CELULAS) {
+    const [formula, alterar] = createSignal(inicial);
+    celulas.set(nome, { formula, alterar });
+  }
+
+  // O valor de cada célula é um memo que relê as células que a avaliação
+  // leu: o Solid guarda os dependentes, que mudam sozinhos com a fórmula,
+  // e o memo para no valor igual. O memo se cria na primeira leitura,
+  // porque avalia ao ser criado, e o de A7 lê o de A8; o dono é o
+  // componente, e não o memo que o leu primeiro, para não ser descartado
+  // quando aquele reavaliar.
+  const dono = getOwner();
+  const memos = new Map<string, Accessor<Valor>>();
+  const valor = (nome: string): Valor => {
+    if (!memos.has(nome)) {
+      const memo = runWithOwner(dono, () =>
+        createMemo(() => avaliar(celulas.get(nome)!.formula(), valor)),
+      )!;
+      memos.set(nome, memo);
+    }
+    return memos.get(nome)!();
+  };
+
+  const [selecionada, setSelecionada] = createSignal(CELULAS[0].nome);
+  const formula = () => celulas.get(selecionada())!.formula();
+  const [rascunho, setRascunho] = createSignal(CELULAS[0].inicial);
+
+  // Mostrar a fórmula da célula descarta o rascunho.
+  function selecionar(nome: string) {
+    setSelecionada(nome);
+    setRascunho(celulas.get(nome)!.formula());
+  }
+
+  return (
+    <main class="planilha">
+      <h1>Orçamento do mês</h1>
+      <div class="barra">
+        <label for="formula">{selecionada()}</label>
+        <input
+          id="formula"
+          autocomplete="off"
+          value={rascunho()}
+          onInput={(evento) => setRascunho(evento.currentTarget.value)}
+          onKeyDown={(evento) => {
+            if (evento.key === "Enter")
+              celulas.get(selecionada())!.alterar(rascunho());
+            else if (evento.key === "Escape") setRascunho(formula());
+          }}
+        />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Célula</th>
+            <th>Item</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={CELULAS}>
+            {({ nome, item }) => (
+              <tr>
+                <th>
+                  <button
+                    type="button"
+                    aria-pressed={nome === selecionada() ? "true" : "false"}
+                    onClick={() => selecionar(nome)}>
+                    {nome}
+                  </button>
+                </th>
+                <td>{item}</td>
+                <td class="valor">{formatar(valor(nome))}</td>
+              </tr>
+            )}
+          </For>
+        </tbody>
+      </table>
+      <p class="mensagem" role="status">
+        {valor(selecionada()) === ERRO ? MENSAGEM_DE_ERRO : ""}
+      </p>
+    </main>
+  );
+}
+
+render(() => <OrcamentoDoMes />, document.getElementById("raiz")!);
+\end{minted}
+\let\listagemalvo\undefined
+\fonte{elaborado pelo autor.}
+\end{listagemcorrida}

@@ -1,0 +1,146 @@
+// Cópia, sem os import, para a listagem do texto, de
+// interfaces-graficas/reserva-de-passagem/nucleo/react-reducer/src/main.tsx.
+// Não edite: mude a fonte e rode bin/listagens-do-nucleo.py. A fonte
+// se confere pelo teste de conformidade da interface
+// (interfaces-graficas/reserva-de-passagem/conformidade.test.ts), e a cópia, por
+// bin/listagens-do-nucleo.py --conferir, que a compara com a fonte.
+
+// #region listagem
+// interfaces-graficas/reserva-de-passagem/nucleo/react-reducer/src/main.tsx
+type Estado = {
+  tipo: TipoDeViagem;
+  ida: string;
+  volta: string;
+  situacao: string;
+};
+
+type Acao =
+  | { tipo: "tipo"; valor: TipoDeViagem }
+  | { tipo: "ida"; valor: string }
+  | { tipo: "volta"; valor: string }
+  | { tipo: "enviar" }
+  | { tipo: "confirmada"; reserva: Reserva }
+  | { tipo: "falha" };
+
+// As datas começam no dia em que a tela se abre, e não no dia em que o
+// módulo carregou.
+function inicial(): Estado {
+  return {
+    tipo: TIPOS_DE_VIAGEM.ida,
+    ida: hoje(),
+    volta: hoje(),
+    situacao: "",
+  };
+}
+
+function reducer(estado: Estado, acao: Acao): Estado {
+  switch (acao.tipo) {
+    case "tipo":
+      return { ...estado, tipo: acao.valor };
+    case "ida":
+      return { ...estado, ida: acao.valor };
+    case "volta":
+      return { ...estado, volta: acao.valor };
+    case "enviar":
+      return { ...estado, situacao: MENSAGENS.enviando };
+    case "confirmada":
+      return { ...estado, situacao: confirmacaoDaReserva(acao.reserva) };
+    case "falha":
+      return { ...estado, situacao: MENSAGENS.falha };
+  }
+}
+
+function ReservaDePassagem() {
+  const [estado, despachar] = useReducer(reducer, null, inicial);
+  const { tipo, ida, volta, situacao } = estado;
+  // O envio em andamento, que ignora o reenvio.
+  const controlador = useRef<AbortController | null>(null);
+
+  // Sem isto, o envio continua fora da página.
+  useEffect(() => () => controlador.current?.abort(), []);
+
+  // Os erros são derivados do estado a cada renderização.
+  const idaEVolta = tipo === TIPOS_DE_VIAGEM.idaEVolta;
+  const erroIda = erroDaData(ida);
+  const erroNaVolta = erroDaVolta(idaEVolta, ida, volta);
+  const temErro = [erroIda, erroNaVolta].some(Boolean);
+
+  // O clique durante o envio é ignorado; editar não cancela o envio, e a
+  // confirmação é da reserva que saiu.
+  function reservar(evento: FormEvent) {
+    evento.preventDefault();
+    if (controlador.current) return;
+    const reserva = { tipo, ida, volta };
+    const atual = new AbortController();
+    controlador.current = atual;
+    despachar({ tipo: "enviar" });
+    enviarReserva(reserva, atual.signal)
+      .then(
+        () => despachar({ tipo: "confirmada", reserva }),
+        (erro) => {
+          if (!foiCancelado(erro)) despachar({ tipo: "falha" });
+        },
+      )
+      .finally(() => (controlador.current = null));
+  }
+
+  return (
+    <section className="painel">
+      <form className="formulario" noValidate onSubmit={reservar}>
+        <label>
+          Tipo de viagem
+          <select
+            name="tipo"
+            value={tipo}
+            onChange={(e) =>
+              despachar({ tipo: "tipo", valor: e.target.value as TipoDeViagem })
+            }>
+            <option value={TIPOS_DE_VIAGEM.ida}>Só ida</option>
+            <option value={TIPOS_DE_VIAGEM.idaEVolta}>Ida e volta</option>
+          </select>
+        </label>
+
+        <label>
+          Data de ida
+          <input
+            name="ida"
+            placeholder="DD/MM/AAAA"
+            value={ida}
+            aria-invalid={Boolean(erroIda)}
+            onChange={(e) => despachar({ tipo: "ida", valor: e.target.value })}
+          />
+        </label>
+        {erroIda && <p className="erro">{erroIda}</p>}
+
+        <label>
+          Data de volta
+          <input
+            name="volta"
+            placeholder="DD/MM/AAAA"
+            value={volta}
+            disabled={!idaEVolta}
+            aria-invalid={Boolean(erroNaVolta)}
+            onChange={(e) =>
+              despachar({ tipo: "volta", valor: e.target.value })
+            }
+          />
+        </label>
+        {erroNaVolta && <p className="erro">{erroNaVolta}</p>}
+
+        <button type="submit" disabled={temErro}>
+          Reservar
+        </button>
+      </form>
+      <p className="situacao" role="status">
+        {situacao}
+      </p>
+    </section>
+  );
+}
+
+hospedar((conteiner) => {
+  const raiz = createRoot(conteiner);
+  raiz.render(<ReservaDePassagem />);
+  return () => raiz.unmount();
+});
+// #endregion listagem
